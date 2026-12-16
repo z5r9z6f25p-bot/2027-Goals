@@ -5,76 +5,76 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>2027 Goals</title>
 
-    <!-- Apple Web App Tags for Native iOS Feel -->
+    <!-- Apple Web App Tags for Native Full-Screen iOS Feel -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="2027 Goals">
     <meta name="mobile-web-app-capable" content="yes">
     <link id="apple-icon" rel="apple-touch-icon" href="">
+    <link id="favicon" rel="icon" href="">
 
     <script>
-        // Dynamically generate a crisp 180x180 gold-on-obsidian "27" iOS icon
+        // Generate crisp 180x180 gold-on-obsidian "27" Home Screen icon
         (function() {
-            const c = document.createElement('canvas');
-            c.width = 180;
-            c.height = 180;
-            const ctx = c.getContext('2d');
+            try {
+                const c = document.createElement('canvas');
+                c.width = 180;
+                c.height = 180;
+                const ctx = c.getContext('2d');
 
-            // Obsidian dark background
-            const bg = ctx.createLinearGradient(0, 0, 180, 180);
-            bg.addColorStop(0, '#18181b');
-            bg.addColorStop(1, '#09090b');
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, 180, 180);
+                const bg = ctx.createLinearGradient(0, 0, 180, 180);
+                bg.addColorStop(0, '#1c1917');
+                bg.addColorStop(1, '#09090b');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 180, 180);
 
-            // Subtle outer gold ring
-            ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.arc(90, 90, 68, 0, Math.PI * 2);
-            ctx.stroke();
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.25)';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(90, 90, 68, 0, Math.PI * 2);
+                ctx.stroke();
 
-            // Active progress arc (amber/gold)
-            const gold = ctx.createLinearGradient(20, 20, 160, 160);
-            gold.addColorStop(0, '#fde047');
-            gold.addColorStop(0.5, '#f59e0b');
-            gold.addColorStop(1, '#d97706');
-            ctx.strokeStyle = gold;
-            ctx.lineWidth = 6;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.arc(90, 90, 68, -Math.PI / 2, Math.PI * 1.15);
-            ctx.stroke();
+                const gold = ctx.createLinearGradient(20, 20, 160, 160);
+                gold.addColorStop(0, '#fde047');
+                gold.addColorStop(0.5, '#f59e0b');
+                gold.addColorStop(1, '#d97706');
+                ctx.strokeStyle = gold;
+                ctx.lineWidth = 6;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.arc(90, 90, 68, -Math.PI / 2, Math.PI * 1.15);
+                ctx.stroke();
 
-            // Bold "27" numeral
-            ctx.fillStyle = '#fef3c7';
-            ctx.font = '800 66px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('27', 90, 94);
+                ctx.fillStyle = '#fef3c7';
+                ctx.font = '800 66px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('27', 90, 94);
 
-            document.getElementById('apple-icon').href = c.toDataURL('image/png');
+                const url = c.toDataURL('image/png');
+                document.getElementById('apple-icon').href = url;
+                document.getElementById('favicon').href = url;
+            } catch (e) {}
         })();
     </script>
 
     <style>
         :root {
             --bg: #09090b;
-            --card: #141417;
-            --card-elevated: #1c1c21;
-            --border: #27272a;
+            --card: #121215;
+            --card-inner: #18181c;
+            --border: #242429;
             --text: #fafafa;
-            --muted: #a1a1aa;
-            --dim: #71717a;
+            --muted: #9ca3af;
+            --dim: #6b7280;
             --gold: #f59e0b;
-            --gold-bg: rgba(245, 158, 11, 0.14);
+            --gold-bright: #fbbf24;
+            --gold-bg: rgba(245, 158, 11, 0.12);
             --gold-border: rgba(245, 158, 11, 0.45);
             --green: #10b981;
-            --green-bg: rgba(16, 185, 129, 0.15);
-            --running: #10b981;
-            --content: #f43f5e;
-            --business: #3b82f6;
-            --life: #f59e0b;
+            --green-bg: rgba(16, 185, 129, 0.14);
+            --red: #f43f5e;
+            --blue: #3b82f6;
         }
 
         * {
@@ -89,90 +89,203 @@
             color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
             padding-top: env(safe-area-inset-top);
-            padding-bottom: calc(env(safe-area-inset-bottom) + 90px);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 40px);
             min-height: 100vh;
         }
 
+        /* Header */
         header {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: rgba(9, 9, 11, 0.86);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             padding: 16px 18px 12px;
-            border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .title-wrap h1 {
-            font-size: 24px;
+        .eyebrow {
+            font-size: 11px;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: 1.2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 2px;
         }
 
-        .title-wrap p {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 2px;
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
         }
 
-        .icon-btn {
-            background: var(--card-elevated);
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .circle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--card-inner);
             border: 1px solid var(--border);
             color: var(--text);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
             cursor: pointer;
         }
 
-        /* KPI Strip */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            padding: 14px 16px 6px;
+        .add-btn {
+            background: var(--gold-bright);
+            color: #09090b;
+            border: none;
+            border-radius: 999px;
+            padding: 9px 15px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
         }
 
-        .kpi-card {
+        /* Hero Card */
+        .hero-wrap {
+            padding: 4px 16px 14px;
+        }
+
+        .hero-card {
             background: var(--card);
             border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 16px;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .baseline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: #fcd34d;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            padding: 7px 11px;
+            border-radius: 12px;
+            line-height: 1.3;
+        }
+
+        .baseline-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            flex-shrink: 0;
+        }
+
+        .hero-big-num {
+            margin-top: 12px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .hero-big-num span.pct {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .hero-big-num span.lbl {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .goals-hit-box {
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px 14px;
+            text-align: center;
+            min-width: 84px;
+        }
+
+        .goals-hit-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 0.6px;
+            line-height: 1.3;
+        }
+
+        .goals-hit-val {
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 4px;
+            color: var(--muted);
+        }
+
+        .goals-hit-val span {
+            color: var(--text);
+        }
+
+        .hero-track {
+            width: 100%;
+            height: 9px;
+            background: #202026;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .hero-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #10b981);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .mini-kpis {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .mini-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 12px 10px;
+            padding: 10px 8px;
             text-align: center;
         }
 
-        .kpi-val {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--gold);
-        }
-
-        .kpi-val.green {
-            color: var(--green);
-        }
-
-        .kpi-label {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
+        .mini-title {
+            font-size: 11px;
             color: var(--muted);
-            margin-top: 4px;
+            margin-bottom: 4px;
         }
 
-        /* Category Filter Pills */
+        .mini-val {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* Filter Pills */
         .filters {
             display: flex;
             gap: 8px;
             overflow-x: auto;
-            padding: 12px 16px;
+            padding: 2px 16px 14px;
             scrollbar-width: none;
         }
 
@@ -181,13 +294,13 @@
         }
 
         .pill {
-            padding: 7px 14px;
+            padding: 9px 16px;
             border-radius: 999px;
-            background: var(--card);
+            background: var(--card-inner);
             border: 1px solid var(--border);
             color: var(--muted);
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
             white-space: nowrap;
             cursor: pointer;
         }
@@ -198,162 +311,248 @@
             border-color: var(--text);
         }
 
-        /* Section Blocks */
+        /* Category Banner & Goal Cards */
         .section {
-            padding: 6px 16px 14px;
+            padding: 0 16px 16px;
         }
 
-        .section-header {
+        .cat-banner {
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cat-left {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 10px;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: var(--muted);
+            letter-spacing: 1px;
         }
 
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
+        .cat-avg {
+            font-size: 13px;
+            font-weight: 700;
         }
 
         .goal-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 14px;
+            border-radius: 20px;
+            padding: 16px;
             margin-bottom: 12px;
-            transition: transform 0.12s ease;
-            cursor: pointer;
         }
 
-        .goal-card:active {
-            transform: scale(0.985);
-        }
-
-        .goal-card.completed-all {
-            border-color: rgba(16, 185, 129, 0.5);
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--card));
-        }
-
-        .goal-top {
+        .goal-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .goal-title {
-            font-size: 15px;
-            font-weight: 700;
-            line-height: 1.3;
-        }
-
-        .goal-metrics {
-            text-align: right;
-            flex-shrink: 0;
-        }
-
-        .goal-pct {
-            font-size: 15px;
+            font-size: 18px;
             font-weight: 800;
-            color: var(--gold);
         }
 
-        .goal-pct.done {
+        .status-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .status-pill.in-prog {
+            color: #fcd34d;
+            border-color: rgba(245, 158, 11, 0.35);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .status-pill.hit {
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.14);
+        }
+
+        .goal-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .goal-stats .nums {
+            color: var(--muted);
+        }
+
+        .goal-stats .nums strong {
+            color: var(--text);
+        }
+
+        .goal-stats .pct {
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .goal-stats .pct.done {
             color: var(--green);
         }
 
-        .goal-sub {
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .progress-track {
+        .goal-track {
             width: 100%;
             height: 7px;
-            background: #222226;
+            background: #202026;
             border-radius: 999px;
             overflow: hidden;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
-        .progress-fill {
+        .goal-fill {
             height: 100%;
             background: linear-gradient(90deg, #d97706, #fbbf24);
             border-radius: 999px;
             transition: width 0.25s ease;
         }
 
-        .progress-fill.done {
+        .goal-fill.done {
             background: linear-gradient(90deg, #059669, #34d399);
         }
 
-        /* 3-Tier Ladder */
-        .tiers {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .tier-row {
+        /* Active Target Box */
+        .active-box {
+            background: var(--gold-bg);
+            border: 1px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 12px 14px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 10px;
-            border-radius: 10px;
-            font-size: 12px;
-            border: 1px solid transparent;
-            color: var(--dim);
-            background: rgba(255, 255, 255, 0.015);
+            gap: 12px;
+            cursor: pointer;
         }
 
-        .tier-row.active-tier {
-            background: var(--gold-bg);
-            border-color: var(--gold-border);
-            color: #fef3c7;
-            font-weight: 700;
-        }
-
-        .tier-row.hit-tier {
+        .active-box.all-done {
             background: var(--green-bg);
-            border-color: rgba(16, 185, 129, 0.35);
-            color: #a7f3d0;
-            font-weight: 600;
+            border-color: rgba(16, 185, 129, 0.45);
         }
 
-        .tier-badge {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            padding: 2px 6px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.06);
+        .lvl-badge {
+            background: var(--gold-bright);
+            color: #09090b;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 6px 8px;
+            border-radius: 8px;
             flex-shrink: 0;
         }
 
-        .tier-row.active-tier .tier-badge {
-            background: var(--gold);
-            color: #09090b;
+        .active-box.all-done .lvl-badge {
+            background: var(--green);
         }
 
-        .tier-row.hit-tier .tier-badge {
-            background: var(--green);
-            color: #09090b;
+        .active-info {
+            flex: 1;
+        }
+
+        .active-tag {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: var(--gold-bright);
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .active-box.all-done .active-tag {
+            color: #6ee7b7;
+        }
+
+        .active-desc {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        /* Card Footer + Expandable Ladder */
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .ladder-toggle {
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .tap-update {
+            color: var(--gold-bright);
+            cursor: pointer;
+        }
+
+        .ladder-panel {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ladder-panel.open {
+            display: flex;
+        }
+
+        .ladder-item {
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .ladder-item.current {
+            border-color: var(--gold-border);
+            background: var(--gold-bg);
+            color: #fef3c7;
+        }
+
+        .ladder-item.done {
+            border-color: rgba(16, 185, 129, 0.35);
+            background: var(--green-bg);
+            color: #a7f3d0;
+        }
+
+        .ladder-item-head {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+            opacity: 0.85;
         }
 
         /* Bottom Sheet Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.72);
+            background: rgba(0, 0, 0, 0.76);
             z-index: 50;
             display: none;
             align-items: flex-end;
@@ -365,15 +564,15 @@
 
         .sheet {
             width: 100%;
-            background: #16161a;
+            background: #141418;
             border-top: 1px solid var(--border);
-            border-radius: 22px 22px 0 0;
-            padding: 18px 18px calc(env(safe-area-inset-bottom) + 24px);
-            max-height: 88vh;
+            border-radius: 24px 24px 0 0;
+            padding: 16px 18px calc(env(safe-area-inset-bottom) + 24px);
+            max-height: 90vh;
             overflow-y: auto;
         }
 
-        .sheet-handle {
+        .handle {
             width: 38px;
             height: 4px;
             background: #3f3f46;
@@ -382,57 +581,52 @@
         }
 
         .sheet h2 {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 800;
             margin-bottom: 4px;
         }
 
-        .sheet-cat {
-            font-size: 11px;
-            color: var(--gold);
+        .sheet-sub {
+            font-size: 12px;
+            color: var(--gold-bright);
             font-weight: 700;
             text-transform: uppercase;
             margin-bottom: 16px;
         }
 
-        .field-label {
+        .lbl-small {
+            display: block;
             font-size: 11px;
             font-weight: 700;
             color: var(--muted);
             text-transform: uppercase;
             margin-bottom: 6px;
-            display: block;
         }
 
-        .input-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        input[type="number"], input[type="text"] {
+        .inp {
             width: 100%;
             background: var(--bg);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 11px 12px;
+            padding: 12px;
             border-radius: 12px;
             font-size: 16px;
             font-weight: 600;
+            margin-bottom: 12px;
         }
 
-        .quick-btns {
+        .quick-row {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .q-btn {
-            background: var(--card-elevated);
+            background: var(--card-inner);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 8px 12px;
+            padding: 8px 13px;
             border-radius: 10px;
             font-size: 13px;
             font-weight: 700;
@@ -443,38 +637,38 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
-        .status-btn {
-            padding: 11px;
+        .s-btn {
+            padding: 11px 8px;
             border-radius: 12px;
+            background: var(--card-inner);
             border: 1px solid var(--border);
-            background: var(--card);
             color: var(--muted);
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
         }
 
-        .status-btn.selected {
-            border-color: var(--gold);
+        .s-btn.active {
+            border-color: var(--gold-bright);
             background: var(--gold-bg);
             color: #fef3c7;
         }
 
-        .status-btn.selected.green {
+        .s-btn.active.green {
             border-color: var(--green);
             background: var(--green-bg);
             color: #a7f3d0;
         }
 
-        .save-btn {
+        .primary-btn {
             width: 100%;
             padding: 14px;
             border-radius: 14px;
             border: none;
-            background: var(--gold);
+            background: var(--gold-bright);
             color: #09090b;
             font-size: 15px;
             font-weight: 800;
@@ -485,25 +679,53 @@
 <body>
 
 <header>
-    <div class="title-wrap">
+    <div>
+        <div class="eyebrow">LIFE PLANNER</div>
         <h1>2027 Goals</h1>
-        <p id="header-sub">Active Tier Spotlight • Tap any goal to update</p>
     </div>
-    <button class="icon-btn" onclick="resetDefaults()" title="Reset Data">↺</button>
+    <div class="header-actions">
+        <button class="circle-btn" onclick="resetGoals()" title="Reset to Spreadsheet Defaults">↺</button>
+        <button class="add-btn" onclick="openAddModal()">+ Goal</button>
+    </div>
 </header>
 
-<div class="kpi-grid">
-    <div class="kpi-card">
-        <div class="kpi-val" id="kpi-avg">0%</div>
-        <div class="kpi-label">Level 1 Avg</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-val green" id="kpi-l1">0 / 12</div>
-        <div class="kpi-label">Level 1 Hit</div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-val" id="kpi-total">0 / 36</div>
-        <div class="kpi-label">Total Tiers</div>
+<div class="hero-wrap">
+    <div class="hero-card">
+        <div class="hero-top">
+            <div>
+                <div class="baseline-badge">
+                    <span class="baseline-dot"></span>
+                    <span>LEVEL 1 BASELINE<br>BENCHMARK</span>
+                </div>
+                <div class="hero-big-num">
+                    <span class="pct" id="hero-pct">17%</span>
+                    <span class="lbl">overall progress</span>
+                </div>
+            </div>
+            <div class="goals-hit-box">
+                <div class="goals-hit-label">GOALS<br>HIT</div>
+                <div class="goals-hit-val" id="hero-hit"><span>0</span>/12</div>
+            </div>
+        </div>
+
+        <div class="hero-track">
+            <div class="hero-fill" id="hero-fill" style="width: 17%"></div>
+        </div>
+
+        <div class="mini-kpis">
+            <div class="mini-card">
+                <div class="mini-title">YouTube Subs</div>
+                <div class="mini-val" id="mini-yt" style="color: var(--red)">7.6K / 10K</div>
+            </div>
+            <div class="mini-card">
+                <div class="mini-title">Coaching / mo</div>
+                <div class="mini-val" id="mini-coach" style="color: var(--blue)">£3K / £4K</div>
+            </div>
+            <div class="mini-card">
+                <div class="mini-title">IG Followers</div>
+                <div class="mini-val" id="mini-ig" style="color: var(--gold-bright)">6.5K / 12K</div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -515,205 +737,532 @@
     <div class="pill" data-cat="LIFE">Life</div>
 </div>
 
-<main id="app-list"></main>
+<main id="goals-container"></main>
 
-<!-- Bottom Sheet Editor -->
+<!-- Edit / Add Bottom Sheet -->
 <div class="modal-backdrop" id="modal" onclick="closeModal(event)">
     <div class="sheet" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <h2 id="m-title">Goal Title</h2>
-        <div class="sheet-cat" id="m-cat">CATEGORY</div>
+        <div class="handle"></div>
+        <h2 id="m-title">Update Goal</h2>
+        <div class="sheet-sub" id="m-cat">RUNNING</div>
 
-        <div id="numeric-controls">
-            <label class="field-label" id="m-current-label">Current Progress</label>
-            <div class="input-row">
-                <input type="number" id="m-current" step="any">
-            </div>
-            <div class="quick-btns" id="m-quick-btns"></div>
-        </div>
-
-        <label class="field-label">Tier Status</label>
-        <div class="status-grid" id="m-status-grid">
-            <button class="status-btn" data-status="In Progress">In Progress (L1 Active)</button>
-            <button class="status-btn green" data-status="Level 1 Hit">Level 1 Hit (L2 Active)</button>
-            <button class="status-btn green" data-status="Level 2 Hit">Level 2 Hit (L3 Active)</button>
-            <button class="status-btn green" data-status="Level 3 Hit">Level 3 Hit (Complete)</button>
+        <div id="new-goal-fields" style="display:none;">
+            <label class="lbl-small">Goal Name</label>
+            <input type="text" class="inp" id="m-new-name" placeholder="e.g. Sub-63 Half Marathon">
+            <label class="lbl-small">Category</label>
+            <select class="inp" id="m-new-cat">
+                <option value="RUNNING">RUNNING</option>
+                <option value="CONTENT">CONTENT</option>
+                <option value="BUSINESS">BUSINESS</option>
+                <option value="LIFE">LIFE</option>
+            </select>
         </div>
 
-        <label class="field-label">Edit Milestones (Optional)</label>
-        <div class="input-row">
-            <input type="text" id="m-l1" placeholder="Level 1 target">
-        </div>
-        <div class="input-row">
-            <input type="text" id="m-l2" placeholder="Level 2 target">
-        </div>
-        <div class="input-row">
-            <input type="text" id="m-l3" placeholder="Level 3 target">
+        <label class="lbl-small" id="m-curr-lbl">Current Progress</label>
+        <input type="number" class="inp" id="m-curr" step="any">
+
+        <div class="quick-row" id="m-quick"></div>
+
+        <label class="lbl-small">Level 1 Target Number</label>
+        <input type="number" class="inp" id="m-target" step="any">
+
+        <label class="lbl-small">Status</label>
+        <div class="status-grid" id="m-statuses">
+            <button type="button" class="s-btn" data-status="Not Started">Not Started</button>
+            <button type="button" class="s-btn" data-status="In Progress">In Progress</button>
+            <button type="button" class="s-btn green" data-status="Level 1 Hit">Level 1 Hit</button>
+            <button type="button" class="s-btn green" data-status="Level 2 Hit">Level 2 Hit</button>
+            <button type="button" class="s-btn green" data-status="Level 3 Hit" style="grid-column: span 2;">Level 3 Hit (All Complete)</button>
         </div>
 
-        <button class="save-btn" onclick="saveGoal()">Save Update</button>
+        <label class="lbl-small">Level 1: What the fuck are you doing if not these?</label>
+        <input type="text" class="inp" id="m-l1">
+
+        <label class="lbl-small">Level 2: You've made progress this year, well done</label>
+        <input type="text" class="inp" id="m-l2">
+
+        <label class="lbl-small">Level 3: See what actually happens when you stop doom scrolling</label>
+        <input type="text" class="inp" id="m-l3">
+
+        <button type="button" class="primary-btn" onclick="saveGoal()">Save Changes</button>
     </div>
 </div>
 
 <script>
-    const DEFAULT_GOALS = [
+    const INITIAL_GOALS = [
         {
             id: 1,
             category: "RUNNING",
-            title: "Marathon PB",
-            unit: "time",
+            title: "Races",
             current: 0,
-            target: 1,
+            target: 10,
+            unit: "races",
             prefix: "",
-            suffix: "",
-            steps: [],
-            l1: "Sub 2:12:00 Marathon",
-            l2: "Sub 2:10:00 Marathon (Project 2:09)",
-            l3: "Top 10 Scottish All-Time Marathon",
-            status: "In Progress"
+            steps: [1, 2],
+            l1: "Race 10 times (5 new)",
+            l2: "Race 15 times (7 new)",
+            l3: "Race 20 times (10 new)",
+            status: "Not Started"
         },
         {
             id: 2,
             category: "RUNNING",
-            title: "Half Marathon PB",
-            unit: "time",
+            title: "Personal Best",
             current: 0,
             target: 1,
+            unit: "PB",
             prefix: "",
-            suffix: "",
-            steps: [],
-            l1: "Sub 63:30 Half Marathon",
-            l2: "Sub 62:45 Half Marathon",
-            l3: "Sub 62:00 Half Marathon",
-            status: "In Progress"
+            steps: [1],
+            l1: "Run a personal best in 1 distance",
+            l2: "Run personal bests in 2+ distances (or sub-2:12 Mar / sub-28:30 10K)",
+            l3: "Break 2:10 Marathon or 28:00 10K",
+            status: "Not Started"
         },
         {
             id: 3,
             category: "RUNNING",
-            title: "10K PB",
-            unit: "time",
+            title: "Scottish Championship",
             current: 0,
             target: 1,
+            unit: "medal",
             prefix: "",
-            suffix: "",
-            steps: [],
-            l1: "Sub 28:45 10K",
-            l2: "Sub 28:30 10K",
-            l3: "Sub 28:15 10K",
-            status: "In Progress"
+            steps: [1],
+            l1: "Win a Scottish age-group/district medal or podium",
+            l2: "Win a Scottish title",
+            l3: "Win multiple Scottish titles / represent Scotland",
+            status: "Not Started"
         },
         {
             id: 4,
             category: "CONTENT",
             title: "YouTube Subscribers",
-            unit: "number",
             current: 7600,
             target: 10000,
+            unit: "subs",
             prefix: "",
-            suffix: " subs",
             steps: [100, 250, 500, 1000],
-            l1: "10,000 Subscribers",
-            l2: "25,000 Subscribers",
-            l3: "50,000 Subscribers",
+            l1: "10,000 YouTube subscribers",
+            l2: "20,000 YouTube subscribers",
+            l3: "35,000+ YouTube subscribers",
             status: "In Progress"
         },
         {
             id: 5,
             category: "CONTENT",
             title: "Instagram Followers",
-            unit: "number",
             current: 6500,
-            target: 10000,
+            target: 12000,
+            unit: "followers",
             prefix: "",
-            suffix: " followers",
             steps: [100, 250, 500, 1000],
-            l1: "10,000 Followers",
-            l2: "20,000 Followers",
-            l3: "40,000 Followers",
+            l1: "12,000 Instagram followers",
+            l2: "20,000 Instagram followers",
+            l3: "35,000+ Instagram followers",
             status: "In Progress"
         },
         {
             id: 6,
-            category: "CONTENT",
-            title: "Weekly Long-Form Videos",
-            unit: "number",
-            current: 0,
-            target: 45,
-            prefix: "",
-            suffix: " videos",
-            steps: [1, 2, 5],
-            l1: "45 YouTube Videos Published",
-            l2: "52 Weekly Videos (Zero Missed Weeks)",
-            l3: "52 Videos + 100K+ View Breakout Video",
+            category: "BUSINESS",
+            title: "Monthly Coaching Income",
+            current: 3000,
+            target: 4000,
+            unit: "/mo",
+            prefix: "£",
+            steps: [150, 199, 500, 1000],
+            l1: "Consistent £4,000/month from coaching",
+            l2: "Consistent £5,000/month from coaching",
+            l3: "Consistent £6,500+/month from coaching & plans",
             status: "In Progress"
         },
         {
             id: 7,
             category: "BUSINESS",
-            title: "Monthly Coaching Income",
-            unit: "currency",
-            current: 3000,
-            target: 4000,
-            prefix: "£",
-            suffix: "/mo",
-            steps: [150, 199, 500, 1000],
-            l1: "£4,000 / month",
-            l2: "£7,500 / month",
-            l3: "£20,000 / month (High-Leverage Model)",
-            status: "In Progress"
+            title: "Paid Brand Contracts",
+            current: 0,
+            target: 1,
+            unit: "deals",
+            prefix: "",
+            steps: [1],
+            l1: "Get 1 paid brand contract",
+            l2: "Get 2+ paid brand contracts (or £2,500+ total)",
+            l3: "Get a £5,000+ paid brand retainer/contract",
+            status: "Not Started"
         },
         {
             id: 8,
             category: "BUSINESS",
-            title: "Brand Sponsorship Revenue",
-            unit: "currency",
+            title: "Video Editor",
             current: 0,
-            target: 5000,
-            prefix: "£",
-            suffix: "",
-            steps: [250, 500, 1000],
-            l1: "£5,000 Annual Brand Deals",
-            l2: "£15,000 Annual Brand Deals",
-            l3: "£30,000+ Retainer Partnerships",
-            status: "In Progress"
+            target: 1,
+            unit: "videos",
+            prefix: "",
+            steps: [1],
+            l1: "Test out getting an editor (1–2 videos)",
+            l2: "Hire a part-time editor for regular uploads",
+            l3: "Outsource all editing & scale to 2+ videos/week",
+            status: "Not Started"
         },
         {
             id: 9,
             category: "BUSINESS",
-            title: "Scalable Training Products",
-            unit: "number",
+            title: "Meta Ads Funnel",
             current: 0,
-            target: 1,
-            prefix: "",
-            suffix: " launched",
-            steps: [1],
-            l1: "Launch Automated Plan / Digital Product",
-            l2: "50 Digital Plans Sold",
-            l3: "250+ Digital Plans / App Revenue",
-            status: "In Progress"
+            target: 200,
+            unit: "spent",
+            prefix: "£",
+            steps: [50, 100, 200],
+            l1: "Trial Meta ads (spend at least £200)",
+            l2: "Scale profitable Meta ads (£500+ spend at positive ROI)",
+            l3: "Build a self-funding Meta ad funnel bringing weekly clients",
+            status: "Not Started"
         },
         {
             id: 10,
             category: "LIFE",
-            title: "Pollokshaws Home Setup",
-            unit: "number",
+            title: "New Countries",
             current: 0,
             target: 1,
+            unit: "countries",
             prefix: "",
-            suffix: "",
             steps: [1],
-            l1: "Core Rooms Furnished & TVs Mounted",
-            l2: "Full Home & Garden Finished",
-            l3: "Dedicated Home Office / Studio Complete",
-            status: "In Progress"
+            l1: "Travel to 1 new country",
+            l2: "Travel to 2 new countries",
+            l3: "Travel to 3+ new countries",
+            status: "Not Started"
         },
         {
             id: 11,
             category: "LIFE",
-            title: "ISA & SIPP Investing",
-            unit: "currency",
+            title: "Fun List",
             current: 0,
-            target: 12000,
-            prefix: "£",
-            suffix: "",
-            steps: [250, 500, 1000],
+            target: 6,
+            unit: "items",
+            prefix: "",
+            steps: [1, 2],
+            l1: "Check 6 things off the Fun List",
+            l2: "Check 10 things off the Fun List",
+            l3: "Complete the entire Fun List (14/14)",
+            status: "In Progress"
+        },
+        {
+            id: 12,
+            category: "LIFE",
+            title: "Scotland Road Trip",
+            current: 0,
+            target: 1,
+            unit: "trips",
+            prefix: "",
+            steps: [1],
+            l1: "Take a weekend road trip in Scotland (Skye)",
+            l2: "Take a full 4–5 day road trip in Scotland (Skye + Highlands)",
+            l3: "Do a full NC500 + Skye road trip",
+            status: "Not Started"
+        }
+    ];
+
+    const CAT_META = {
+        RUNNING: { icon: "⚡", color: "#10b981" },
+        CONTENT: { icon: "🎬", color: "#f43f5e" },
+        BUSINESS: { icon: "💼", color: "#3b82f6" },
+        LIFE: { icon: "🧭", color: "#f59e0b" }
+    };
+
+    let goals = JSON.parse(localStorage.getItem("ryan_2027_planner_v2")) || JSON.parse(JSON.stringify(INITIAL_GOALS));
+    let activeFilter = "ALL";
+    let openLadders = {};
+    let editingId = null;
+    let isAddingNew = false;
+    let modalStatus = "Not Started";
+
+    function saveData() {
+        localStorage.setItem("ryan_2027_planner_v2", JSON.stringify(goals));
+    }
+
+    function calcPct(g) {
+        if (["Level 1 Hit", "Level 2 Hit", "Level 3 Hit"].includes(g.status)) return 100;
+        if (!g.target || g.target <= 0) return 0;
+        return Math.min(100, Math.max(0, Math.round((g.current / g.target) * 100)));
+    }
+
+    function shortNum(n) {
+        if (n >= 1000) {
+            return (n % 1000 === 0 ? (n / 1000).toFixed(0) : (n / 1000).toFixed(1)) + "K";
+        }
+        return n.toString();
+    }
+
+    function formatProgress(g) {
+        if (g.prefix === "£") {
+            return `<strong>£${Number(g.current).toLocaleString()}</strong> / £${Number(g.target).toLocaleString()}${g.unit === "/mo" ? "/mo" : ""}`;
+        }
+        return `<strong>${Number(g.current).toLocaleString()} ${g.unit}</strong> / ${Number(g.target).toLocaleString()} ${g.unit}`;
+    }
+
+    function render() {
+        const avg = Math.round(goals.reduce((s, g) => s + calcPct(g), 0) / goals.length);
+        const hitCount = goals.filter(g => ["Level 1 Hit", "Level 2 Hit", "Level 3 Hit"].includes(g.status)).length;
+
+        document.getElementById("hero-pct").textContent = `${avg}%`;
+        document.getElementById("hero-fill").style.width = `${avg}%`;
+        document.getElementById("hero-hit").innerHTML = `<span>${hitCount}</span>/${goals.length}`;
+
+        const yt = goals.find(g => g.id === 4);
+        const coach = goals.find(g => g.id === 6);
+        const ig = goals.find(g => g.id === 5);
+
+        if (yt) document.getElementById("mini-yt").textContent = `${shortNum(yt.current)} / ${shortNum(yt.target)}`;
+        if (coach) document.getElementById("mini-coach").textContent = `£${shortNum(coach.current)} / £${shortNum(coach.target)}`;
+        if (ig) document.getElementById("mini-ig").textContent = `${shortNum(ig.current)} / ${shortNum(ig.target)}`;
+
+        const allPill = document.querySelector('.pill[data-cat="ALL"]');
+        if (allPill) allPill.textContent = `All (${goals.length})`;
+
+        const container = document.getElementById("goals-container");
+        container.innerHTML = "";
+
+        const cats = activeFilter === "ALL" ? ["RUNNING", "CONTENT", "BUSINESS", "LIFE"] : [activeFilter];
+
+        cats.forEach(cat => {
+            const list = goals.filter(g => g.category === cat);
+            if (!list.length) return;
+
+            const catAvg = Math.round(list.reduce((s, g) => s + calcPct(g), 0) / list.length);
+            const sec = document.createElement("section");
+            sec.className = "section";
+
+            sec.innerHTML = `
+                <div class="cat-banner">
+                    <div class="cat-left">
+                        <span>${CAT_META[cat].icon}</span>
+                        <span>${cat}</span>
+                    </div>
+                    <div class="cat-avg" style="color:${CAT_META[cat].color}">${catAvg}% avg</div>
+                </div>
+            `;
+
+            list.forEach(g => {
+                const pct = calcPct(g);
+                const isL1 = ["Level 1 Hit", "Level 2 Hit", "Level 3 Hit"].includes(g.status);
+                const isL2 = ["Level 2 Hit", "Level 3 Hit"].includes(g.status);
+                const isL3 = g.status === "Level 3 Hit";
+
+                let activeBadge = "L1";
+                let activeText = g.l1;
+                let activeTag = "ACTIVE TARGET";
+
+                if (isL3) {
+                    activeBadge = "L3 ✓";
+                    activeText = g.l3;
+                    activeTag = "ALL TIERS COMPLETE";
+                } else if (isL2) {
+                    activeBadge = "L3";
+                    activeText = g.l3;
+                } else if (isL1) {
+                    activeBadge = "L2";
+                    activeText = g.l2;
+                }
+
+                let pillClass = "status-pill";
+                if (isL1) pillClass += " hit";
+                else if (g.status === "In Progress") pillClass += " in-prog";
+
+                const card = document.createElement("div");
+                card.className = "goal-card";
+
+                card.innerHTML = `
+                    <div class="goal-header">
+                        <div class="goal-title">${g.title}</div>
+                        <div class="${pillClass}">${g.status}</div>
+                    </div>
+                    <div class="goal-stats">
+                        <div class="nums">${formatProgress(g)}</div>
+                        <div class="pct ${pct === 100 ? "done" : ""}">${pct}%</div>
+                    </div>
+                    <div class="goal-track">
+                        <div class="goal-fill ${pct === 100 ? "done" : ""}" style="width:${pct}%"></div>
+                    </div>
+                    <div class="active-box ${isL3 ? "all-done" : ""}" onclick="openEditModal(${g.id})">
+                        <div class="lvl-badge">${activeBadge}</div>
+                        <div class="active-info">
+                            <div class="active-tag">${activeTag}</div>
+                            <div class="active-desc">${activeText}</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="ladder-toggle" onclick="toggleLadder(${g.id})">
+                            See Level 1 → 3 ladder ${openLadders[g.id] ? "▴" : "▾"}
+                        </div>
+                        <div class="tap-update" onclick="openEditModal(${g.id})">Tap to update →</div>
+                    </div>
+                    <div class="ladder-panel ${openLadders[g.id] ? "open" : ""}">
+                        <div class="ladder-item ${isL1 ? "done" : "current"}">
+                            <div class="ladder-item-head">Level 1 ${isL1 ? "• Hit ✓" : "• Active"}</div>
+                            <div>${g.l1}</div>
+                        </div>
+                        <div class="ladder-item ${isL2 ? "done" : (isL1 ? "current" : "")}">
+                            <div class="ladder-item-head">Level 2 ${isL2 ? "• Hit ✓" : (isL1 ? "• Active" : "")}</div>
+                            <div>${g.l2}</div>
+                        </div>
+                        <div class="ladder-item ${isL3 ? "done" : (isL2 ? "current" : "")}">
+                            <div class="ladder-item-head">Level 3 ${isL3 ? "• Hit ✓" : (isL2 ? "• Active" : "")}</div>
+                            <div>${g.l3}</div>
+                        </div>
+                    </div>
+                `;
+
+                sec.appendChild(card);
+            });
+
+            container.appendChild(sec);
+        });
+    }
+
+    function toggleLadder(id) {
+        openLadders[id] = !openLadders[id];
+        render();
+    }
+
+    document.querySelectorAll(".pill").forEach(p => {
+        p.addEventListener("click", () => {
+            document.querySelectorAll(".pill").forEach(el => el.classList.remove("active"));
+            p.classList.add("active");
+            activeFilter = p.dataset.cat;
+            render();
+        });
+    });
+
+    document.querySelectorAll(".s-btn").forEach(b => {
+        b.addEventListener("click", () => {
+            modalStatus = b.dataset.status;
+            syncStatusBtns();
+        });
+    });
+
+    function syncStatusBtns() {
+        document.querySelectorAll(".s-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.status === modalStatus);
+        });
+    }
+
+    function openEditModal(id) {
+        const g = goals.find(x => x.id === id);
+        if (!g) return;
+        isAddingNew = false;
+        editingId = id;
+        modalStatus = g.status;
+
+        document.getElementById("new-goal-fields").style.display = "none";
+        document.getElementById("m-title").textContent = g.title;
+        document.getElementById("m-cat").textContent = g.category;
+        document.getElementById("m-curr").value = g.current;
+        document.getElementById("m-target").value = g.target;
+        document.getElementById("m-l1").value = g.l1;
+        document.getElementById("m-l2").value = g.l2;
+        document.getElementById("m-l3").value = g.l3;
+
+        const qBox = document.getElementById("m-quick");
+        qBox.innerHTML = "";
+        (g.steps || [1]).forEach(step => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "q-btn";
+            btn.textContent = `+${g.prefix}${step.toLocaleString()}`;
+            btn.onclick = () => {
+                const inp = document.getElementById("m-curr");
+                inp.value = Number(inp.value || 0) + step;
+                if (Number(inp.value) > 0 && modalStatus === "Not Started") {
+                    modalStatus = "In Progress";
+                }
+                if (Number(inp.value) >= Number(document.getElementById("m-target").value) && (modalStatus === "Not Started" || modalStatus === "In Progress")) {
+                    modalStatus = "Level 1 Hit";
+                }
+                syncStatusBtns();
+            };
+            qBox.appendChild(btn);
+        });
+
+        syncStatusBtns();
+        document.getElementById("modal").classList.add("open");
+    }
+
+    function openAddModal() {
+        isAddingNew = true;
+        editingId = null;
+        modalStatus = "Not Started";
+
+        document.getElementById("new-goal-fields").style.display = "block";
+        document.getElementById("m-title").textContent = "Add 2027 Goal";
+        document.getElementById("m-cat").textContent = "NEW TARGET";
+        document.getElementById("m-new-name").value = "";
+        document.getElementById("m-curr").value = 0;
+        document.getElementById("m-target").value = 1;
+        document.getElementById("m-l1").value = "";
+        document.getElementById("m-l2").value = "";
+        document.getElementById("m-l3").value = "";
+        document.getElementById("m-quick").innerHTML = "";
+
+        syncStatusBtns();
+        document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal(e) {
+        if (e && e.target !== document.getElementById("modal")) return;
+        document.getElementById("modal").classList.remove("open");
+    }
+
+    function saveGoal() {
+        const curr = Number(document.getElementById("m-curr").value || 0);
+        const targ = Number(document.getElementById("m-target").value || 1);
+        const l1 = document.getElementById("m-l1").value.trim();
+        const l2 = document.getElementById("m-l2").value.trim();
+        const l3 = document.getElementById("m-l3").value.trim();
+
+        if (isAddingNew) {
+            const name = document.getElementById("m-new-name").value.trim() || "New Goal";
+            const cat = document.getElementById("m-new-cat").value;
+            goals.push({
+                id: Date.now(),
+                category: cat,
+                title: name,
+                current: curr,
+                target: targ,
+                unit: "done",
+                prefix: "",
+                steps: [1],
+                l1: l1 || "Level 1 Target",
+                l2: l2 || "Level 2 Target",
+                l3: l3 || "Level 3 Target",
+                status: modalStatus
+            });
+        } else {
+            const g = goals.find(x => x.id === editingId);
+            if (!g) return;
+            g.current = curr;
+            g.target = targ;
+            if (g.current > 0 && modalStatus === "Not Started") modalStatus = "In Progress";
+            if (g.current >= g.target && (modalStatus === "Not Started" || modalStatus === "In Progress")) {
+                modalStatus = "Level 1 Hit";
+            }
+            g.status = modalStatus;
+            if (l1) g.l1 = l1;
+            if (l2) g.l2 = l2;
+            if (l3) g.l3 = l3;
+        }
+
+        saveData();
+        render();
+        document.getElementById("modal").classList.remove("open");
+    }
+
+    function resetGoals() {
+        if (confirm("Reset all 2027 goals back to your spreadsheet defaults?")) {
+            goals = JSON.parse(JSON.stringify(INITIAL_GOALS));
+            saveData();
+            render();
+        }
+    }
+
+    render();
+</script>
+</body>
+</html>
