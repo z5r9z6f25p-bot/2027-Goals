@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2027 Goals" />
+  <meta name="theme-color" content="#09090b" />
+  <title>2027 Goals — Life Planner</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ios: {
+              darkBg: '#000000',
+              darkCard: '#141416',
+              darkElevated: '#1C1C1E',
+              darkBorder: '#2C2C2E',
+              lightBg: '#F2F2F7',
+              lightCard: '#FFFFFF',
+              lightElevated: '#E5E5EA',
+              lightBorder: '#D1D1D6',
+              amber: '#F59E0B',
+              emerald: '#10B981',
+              crimson: '#F43F5E',
+              royal: '#3B82F6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Inter & SF-style typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* iOS Native Feel & Safe Area Utilities */
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      overscroll-behavior-y: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Hide scrollbars cleanly like iOS */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth bottom sheet & modal transitions */
+    .sheet-backdrop {
+      transition: opacity 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .sheet-panel {
+      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* Subtle iOS press feedback */
+    .ios-press {
+      transition: transform 0.14s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.14s ease;
+    }
+    .ios-press:active {
+      transform: scale(0.975);
+      opacity: 0.88;
+    }
+
+    /* Animated progress bar fill */
+    .progress-fill {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    /* Desktop iPhone 16 Pro Max Bezel Simulation */
+    @media (min-width: 500px) {
+      .iphone-shell {
+        width: 430px;
+        height: 880px;
+        max-height: 94vh;
+        border-radius: 54px;
+        box-shadow:
+          0 0 0 11px #1f1f23,
+          0 0 0 13px #3a3a40,
+          0 30px 70px -15px rgba(0, 0, 0, 0.75);
+        overflow: hidden;
+        position: relative;
+      }
+    }
+
+    @media (max-width: 499px) {
+      .iphone-shell {
+        width: 100%;
+        min-height: 100dvh;
+      }
+    }
+
+    /* Toast slide-in */
+    @keyframes toastPop {
+      0% { transform: translate(-50%, -20px) scale(0.94); opacity: 0; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+    .toast-animate {
+      animation: toastPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-zinc-900 dark:bg-zinc-950 min-h-screen flex items-center justify-center selection:bg-amber-500/30">
+
+  <!-- Desktop Background Subtle Glow -->
+  <div class="hidden sm:block fixed inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[620px] h-[340px] bg-amber-500/10 blur-[130px] rounded-full"></div>
+    <div class="absolute bottom-0 right-1/4 w-[420px] h-[320px] bg-emerald-500/10 blur-[130px] rounded-full"></div>
+  </div>
+
+  <!-- iPhone Frame Container -->
+  <div id="appShell" class="iphone-shell bg-[#F2F2F7] dark:bg-black text-zinc-900 dark:text-white flex flex-col">
+
+    <!-- Desktop Dynamic Island & Status Bar (visible on desktop preview) -->
+    <div class="hidden sm:flex items-center justify-between px-8 pt-3.5 pb-1.5 text-[12px] font-semibold tracking-tight select-none shrink-0 z-20">
+      <span id="iosClock">09:41</span>
+      <div class="w-[116px] h-[30px] bg-black rounded-full border border-zinc-800/80 flex items-center justify-end px-3 shadow-inner">
+        <span class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-zinc-700/60"></span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <!-- Signal Bars -->
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 12" fill="currentColor">
+          <rect x="0" y="8" width="2.5" height="4" rx="0.8"/>
+          <rect x="4" y="5.5" width="2.5" height="6.5" rx="0.8"/>
+          <rect x="8" y="3" width="2.5" height="9" rx="0.8"/>
+          <rect x="12" y="0" width="2.5" height="12" rx="0.8"/>
+        </svg>
+        <!-- WiFi -->
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 9.6a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zm-3.6-2.2a5.2 5.2 0 017.2 0l1.1-1.2a6.8 6.8 0 00-9.4 0l1.1 1.2zm-2.5-2.6a8.8 8.8 0 0112.2 0l1.1-1.2a10.4 10.4 0 00-14.4 0l1.1 1.2z"/>
+        </svg>
+        <!-- Battery -->
+        <div class="w-5 h-2.5 border border-current rounded-[3px] p-[1px] flex items-center">
+          <div class="w-full h-full bg-current rounded-[1.5px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Main Viewport -->
+    <main id="scrollContainer" class="flex-1 overflow-y-auto no-scrollbar pb-28" style="padding-top: max(12px, var(--sat));">
+
+      <!-- Top Navigation Header -->
+      <header class="px-5 pt-2 pb-3 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-500">Life Planner</p>
+          <h1 class="text-[28px] font-extrabold tracking-tight leading-tight">2027 Goals</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Add to Home Screen Tip Button -->
+          <button onclick="openInstallModal()" aria-label="Install on iPhone" title="Add to iPhone Home Screen"
+            class="ios-press w-9 h-9 rounded-full bg-white dark:bg-[#1C1C1E] border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12L8 8m4-4l4 4"/>
+            </svg>
+          </button>
+
+          <!-- Light / Dark Mode Toggle -->
+          <button onclick="toggleTheme()" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"
+            class="ios-press w-9 h-9 rounded-full bg-white dark:bg-[#1C1C1E] border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 shadow-sm">
+            <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+            </svg>
+            <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-zinc-700" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </button>
+
+          <!-- Add Goal Button -->
+          <button onclick="openAddModal()" aria-label="Add Goal"
+            class="ios-press h-9 px-3.5 rounded-full bg-amber-500 text-zinc-950 font-bold text-[13px] flex items-center gap-1 shadow-sm shadow-amber-500/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/>
+            </svg>
+            <span>Goal</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Summary Card -->
+      <section class="px-5 mb-4">
+        <div class="rounded-[26px] bg-white dark:bg-[#141416] border border-zinc-200/80 dark:border-zinc-800/90 p-4 shadow-sm relative overflow-hidden">
+          <!-- Subtle ambient accent -->
+          <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
+
+          <div class="flex items-start justify-between gap-3 mb-3.5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full mb-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                Level 1 Baseline Benchmark
+              </span>
+              <div class="flex items-baseline gap-2">
+                <span id="heroOverallPct" class="text-[36px] font-black tracking-tight leading-none">0%</span>
+                <span class="text-[13px] font-medium text-zinc-500 dark:text-zinc-400">overall progress</span>
+              </div>
+            </div>
+
+            <!-- Goals Hit Pill Box -->
+            <div class="text-right bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200/70 dark:border-zinc-800 rounded-2xl px-3.5 py-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Goals Hit</div>
+              <div class="text-[20px] font-extrabold tracking-tight leading-tight">
+                <span id="heroGoalsHit" class="text-emerald-500">0</span><span id="heroGoalsTotal" class="text-zinc-400 dark:text-zinc-500">/12</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Master Progress Bar -->
+          <div class="w-full h-2.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden mb-3">
+            <div id="heroMasterBar" class="progress-fill h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full" style="width: 0%"></div>
+          </div>
+
+          <!-- Mini Highlight Metrics Row -->
+          <div class="grid grid-cols-3 gap-2 pt-0.5">
+            <div class="rounded-xl bg-zinc-50 dark:bg-[#1C1C1E]/80 px-2.5 py-2 border border-zinc-200/50 dark:border-zinc-800/60">
+              <div class="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">YouTube Subs</div>
+              <div id="heroYtStat" class="text-[13px] font-bold text-rose-500 mt-0.5">7.6K / 10K</div>
+            </div>
+            <div class="rounded-xl bg-zinc-50 dark:bg-[#1C1C1E]/80 px-2.5 py-2 border border-zinc-200/50 dark:border-zinc-800/60">
+              <div class="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">Coaching / mo</div>
+              <div id="heroCoachStat" class="text-[13px] font-bold text-blue-500 mt-0.5">£3K / £4K</div>
+            </div>
+            <div class="rounded-xl bg-zinc-50 dark:bg-[#1C1C1E]/80 px-2.5 py-2 border border-zinc-200/50 dark:border-zinc-800/60">
+              <div class="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">IG Followers</div>
+              <div id="heroIgStat" class="text-[13px] font-bold text-amber-500 mt-0.5">6.5K / 12K</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky Category Filter Pills -->
+      <nav class="sticky top-0 z-10 bg-[#F2F2F7]/90 dark:bg-black/90 backdrop-blur-md px-5 py-2 mb-2">
+        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <!-- Filter pills rendered by JS -->
+        </div>
+      </nav>
+
+      <!-- Goals List Container -->
+      <section id="goalsContainer" class="px-5 space-y-6">
+        <!-- Category banners & goal cards rendered by JS -->
+      </section>
+
+      <!-- Footer Actions -->
+      <footer class="px-5 pt-8 pb-6 text-center">
+        <button onclick="confirmResetModal()"
+          class="ios-press inline-flex items-center gap-1.5 text-[12px] font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 bg-white dark:bg-[#141416] border border-zinc-200 dark:border-zinc-800 px-4 py-2 rounded-full">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Reset to Sheet Defaults</span>
+        </button>
+        <p class="text-[11px] text-zinc-400 dark:text-zinc-600 mt-2">Tap any goal card to update progress or shift active tier</p>
+      </footer>
+    </main>
+
+    <!-- Desktop Home Indicator Bar -->
+    <div class="hidden sm:flex justify-center pb-2 pt-1 shrink-0 bg-transparent pointer-events-none">
+      <div class="w-36 h-1.5 rounded-full bg-zinc-400/50 dark:bg-zinc-600/60"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBanner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-zinc-900 dark:bg-zinc-800 text-white text-[13px] font-semibold px-4 py-2.5 rounded-full shadow-xl border border-zinc-700/80 flex items-center gap-2 whitespace-nowrap">
+      <span id="toastIcon" class="text-emerald-400">✓</span>
+      <span id="toastMessage">Updated</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- BOTTOM SHEET: GOAL DETAIL & PROGRESS EDITOR               -->
+    <!-- ========================================================= -->
+    <div id="goalModal" class="hidden fixed inset-0 z-40 flex items-end justify-center sm:absolute">
+      <div id="goalBackdrop" onclick="closeGoalModal()" class="sheet-backdrop fixed inset-0 sm:absolute bg-black/60 backdrop-blur-[2px] opacity-0"></div>
+
+      <div id="goalSheet" class="sheet-panel relative w-full bg-white dark:bg-[#141416] rounded-t-[32px] border-t border-zinc-200 dark:border-zinc-800 p-5 pb-8 z-10 max-h-[88dvh] overflow-y-auto no-scrollbar translate-y-full shadow-2xl"
+           style="padding-bottom: max(28px, var(--sab));">
+        <!-- iOS Grabber Handle -->
+        <div class="w-10 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-4"></div>
+
+        <!-- Sheet Header -->
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span id="sheetCategoryBadge" class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1">RUNNING</span>
+            <h2 id="sheetGoalTitle" class="text-[22px] font-extrabold tracking-tight leading-tight">Races</h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="openEditTargetModal()" class="ios-press text-[12px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1.5 rounded-full">
+              Edit Targets
+            </button>
+            <button onclick="closeGoalModal()" aria-label="Close" class="ios-press w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Progress Box -->
+        <div class="rounded-2xl bg-zinc-100 dark:bg-[#1C1C1E] p-4 mb-4 border border-zinc-200/70 dark:border-zinc-800">
+          <div class="flex items-baseline justify-between mb-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">Current Progress</span>
+              <span id="sheetCurrentDisplay" class="text-[26px] font-black tracking-tight">0 / 10 races</span>
+            </div>
+            <span id="sheetPctDisplay" class="text-[22px] font-black text-amber-500">0%</span>
+          </div>
+          <div class="w-full h-3 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+            <div id="sheetProgressBar" class="progress-fill h-full bg-amber-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Quick Increment & Exact Input -->
+        <div class="mb-5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Update Current Number</label>
+          <div class="flex items-center gap-2 mb-2.5">
+            <button id="btnDec" onclick="adjustCurrent(-1)" class="ios-press flex-1 h-12 rounded-2xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 font-extrabold text-[16px] text-zinc-700 dark:text-zinc-200">
+              -1
+            </button>
+            <input id="sheetCurrentInput" type="number" step="any" oninput="handleDirectInput(this.value)"
+              class="w-28 h-12 rounded-2xl bg-white dark:bg-black border-2 border-amber-500/70 text-center font-extrabold text-[18px] focus:outline-none focus:border-amber-500" />
+            <button id="btnIncSmall" onclick="adjustCurrent(1)" class="ios-press flex-1 h-12 rounded-2xl bg-amber-500 text-zinc-950 font-extrabold text-[16px] shadow-sm shadow-amber-500/20">
+              +1
+            </button>
+            <button id="btnIncLarge" onclick="adjustCurrent(5)" class="ios-press flex-1 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-extrabold text-[15px]">
+              +5
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Selector Pills -->
+        <div class="mb-5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Progression Status</label>
+          <div id="sheetStatusPills" class="grid grid-cols-2 gap-2">
+            <!-- Status pills populated via JS -->
+          </div>
+        </div>
+
+        <!-- Full 3-Tier Matrix Preview inside Sheet -->
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">3-Tier Roadmap</label>
+          <div id="sheetTierList" class="space-y-2">
+            <!-- 3 tiers populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: ADD / EDIT GOAL                                    -->
+    <!-- ========================================================= -->
+    <div id="formModal" class="hidden fixed inset-0 z-50 flex items-end justify-center sm:absolute">
+      <div onclick="closeFormModal()" class="fixed inset-0 sm:absolute bg-black/65 backdrop-blur-[2px]"></div>
+      <div class="relative w-full bg-white dark:bg-[#141416] rounded-t-[32px] border-t border-zinc-200 dark:border-zinc-800 p-5 pb-8 z-10 max-h-[90dvh] overflow-y-auto no-scrollbar shadow-2xl"
+           style="padding-bottom: max(28px, var(--sab));">
+        <div class="w-10 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="formModalTitle" class="text-[20px] font-extrabold">Add 2027 Goal</h2>
+          <button onclick="closeFormModal()" class="ios-press w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500">✕</button>
+        </div>
+
+        <form id="goalForm" onsubmit="saveGoalForm(event)" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-zinc-500 mb-1">Category</label>
+              <select id="formCategory" class="w-full h-11 px-3 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[14px] font-semibold">
+                <option value="RUNNING">RUNNING</option>
+                <option value="CONTENT">CONTENT</option>
+                <option value="BUSINESS">BUSINESS</option>
+                <option value="LIFE">LIFE</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-zinc-500 mb-1">Short Title</label>
+              <input id="formTitle" type="text" required placeholder="e.g. Sub-2:12 Marathon"
+                class="w-full h-11 px-3 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[14px] font-semibold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Prefix</label>
+              <input id="formPrefix" type="text" placeholder="£"
+                class="w-full h-10 px-2.5 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[13px] font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Current</label>
+              <input id="formCurrent" type="number" step="any" required value="0"
+                class="w-full h-10 px-2.5 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[13px] font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">L1 Target</label>
+              <input id="formTarget" type="number" step="any" required value="1"
+                class="w-full h-10 px-2.5 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[13px] font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Unit</label>
+              <input id="formUnit" type="text" placeholder="races"
+                class="w-full h-10 px-2.5 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[13px] font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-amber-500 mb-1">Level 1: "what the fuck are you doing if not these?"</label>
+            <input id="formL1" type="text" required placeholder="Baseline achievable target"
+              class="w-full h-11 px-3 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[13px] font-medium" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-blue-500 mb-1">Level 2: "you've made progress this year, well done"</label>
+            <input id="formL2" type="text" required placeholder="Stretch milestone"
+              class="w-full h-11 px-3 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[13px] font-medium" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-emerald-500 mb-1">Level 3: "see what actually happens when you stop fucking doom scrolling"</label>
+            <input id="formL3" type="text" required placeholder="10x breakthrough target"
+              class="w-full h-11 px-3 rounded-xl bg-zinc-100 dark:bg-[#1C1C1E] border border-zinc-200 dark:border-zinc-800 text-[13px] font-medium" />
+          </div>
+
+          <div class="flex items-center gap-2 pt-2">
+            <button id="btnDeleteGoal" type="button" onclick="deleteCurrentGoal()" class="hidden ios-press h-12 px-4 rounded-2xl bg-rose-500/15 text-rose-500 font-bold text-[14px]">
+              Delete
+            </button>
+            <button type="submit" class="ios-press flex-1 h-12 rounded-2xl bg-amber-500 text-zinc-950 font-extrabold text-[15px] shadow-md shadow-amber-500/20">
+              Save Goal
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: ADD TO IPHONE HOME SCREEN GUIDE                    -->
+    <!-- ========================================================= -->
+    <div id="installModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 sm:absolute">
+      <div onclick="closeInstallModal()" class="fixed inset-0 sm:absolute bg-black/70 backdrop-blur-[2px]"></div>
+      <div class="relative w-full max-w-[360px] bg-white dark:bg-[#1C1C1E] rounded-[28px] border border-zinc-200 dark:border-zinc-800 p-5 z-10 shadow-2xl">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <h3 class="text-[18px] font-extrabold text-center mb-1">Install on iPhone</h3>
+        <p class="text-[13px] text-zinc-500 dark:text-zinc-400 text-center mb-4">
+          Use this just like a native iOS app on your iPhone or wall-mounted iPad:
+        </p>
+        <ol class="space-y-2.5 text-[13px] text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-[#141416] p-3.5 rounded-2xl mb-4">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-zinc-950 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span>Open this page in <strong>Safari</strong> on your iPhone or iPad.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-zinc-950 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span>Tap the <strong>Share</strong> button at the bottom of Safari.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-zinc-950 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span>Scroll down and tap <strong>"Add to Home Screen"</strong>.</span>
+          </li>
+        </ol>
+        <button onclick="closeInstallModal()" class="ios-press w-full h-11 rounded-2xl bg-amber-500 text-zinc-950 font-extrabold text-[14px]">
+          Got It
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: CONFIRM RESET                                      -->
+    <!-- ========================================================= -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 sm:absolute">
+      <div onclick="closeResetModal()" class="fixed inset-0 sm:absolute bg-black/70 backdrop-blur-[2px]"></div>
+      <div class="relative w-full max-w-[340px] bg-white dark:bg-[#1C1C1E] rounded-[28px] border border-zinc-200 dark:border-zinc-800 p-5 z-10 text-center shadow-2xl">
+        <h3 class="text-[18px] font-extrabold mb-1.5">Reset to Sheet Defaults?</h3>
+        <p class="text-[13px] text-zinc-500 dark:text-zinc-400 mb-5">
+          This will restore all 12 goals and starting numbers from your Life Planner Google Sheet.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeResetModal()" class="ios-press h-11 rounded-2xl bg-zinc-100 dark:bg-zinc-800 font-bold text-[14px]">
+            Cancel
+          </button>
+          <button onclick="performReset()" class="ios-press h-11 rounded-2xl bg-rose-500 text-white font-extrabold text-[14px]">
+            Reset Data
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT DATA (Exact 12 Goals from Ryan's Life Planner 2027 Goals Tab)
+    // =========================================================================
+    const LEVEL_SUBTITLES = {
+      1: 'Level 1: "what the fuck are you doing if not these?"',
+      2: 'Level 2: "you\'ve made progress this year, well done"',
+      3: 'Level 3: "see what actually happens when you stop fucking doom scrolling"'
+    };
+
+    const CATEGORY_META = {
+      RUNNING: {
+        label: 'RUNNING',
+        accentText: 'text-emerald-500',
+        accentBg: 'bg-emerald-500',
+        badgeBg: 'bg-emerald-500/15 text-emerald-500',
+        borderAccent: 'border-l-emerald-500',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+      },
+      CONTENT: {
+        label: 'CONTENT',
+        accentText: 'text-rose-500',
+        accentBg: 'bg-rose-500',
+        badgeBg: 'bg-rose-500/15 text-rose-500',
+        borderAccent: 'border-l-rose-500',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`
+      },
+      BUSINESS: {
+        label: 'BUSINESS',
+        accentText: 'text-blue-500',
+        accentBg: 'bg-blue-500',
+        badgeBg: 'bg-blue-500/15 text-blue-500',
+        borderAccent: 'border-l-blue-500',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      },
+      LIFE: {
+        label: 'LIFE',
+        accentText: 'text-amber-500',
+        accentBg: 'bg-amber-500',
+        badgeBg: 'bg-amber-500/15 text-amber-500',
+        borderAccent: 'border-l-amber-500',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      }
+    };
+
+    const STATUS_OPTIONS = [
+      'Not Started',
+      'In Progress',
+      'Level 1 Hit',
+      'Level 2 Hit',
+      'Level 3 Hit'
+    ];
+
+    const DEFAULT_GOALS = [
+      // RUNNING
+      {
+        id: 'races',
+        category: 'RUNNING',
+        title: 'Races',
+        current: 0,
+        target: 10,
+        prefix: '',
+        unit: 'races',
+        stepSmall: 1,
+        stepLarge: 3,
+        l1: 'Race 10 times (5 new)',
+        l2: 'Race 15 times (7 new)',
+        l3: 'Race 20 times (10 new)',
+        status: 'Not Started'
+      },
+      {
+        id: 'pb',
+        category: 'RUNNING',
+        title: 'Personal Best',
+        current: 0,
+        target: 1,
+        prefix: '',
+        unit: 'PB',
+        stepSmall: 1,
+        stepLarge: 1,
+        l1: 'Run a personal best in 1 distance',
+        l2: 'Run personal bests in 2+ distances (or sub-2:12 Mar / sub-28:30 10K)',
+        l3: 'Break 2:10 Marathon or 28:00 10K',
+        status: 'Not Started'
+      },
+      {
+        id: 'scottish-title',
+        category: 'RUNNING',
+        title: 'Scottish Title',
+        current: 0,
+        target: 1,
+        prefix: '',
+        unit: 'medal',
+        stepSmall: 1,
+        stepLarge: 1,
+        l1: 'Win a Scottish age-group/district medal or podium',
+        l2: 'Win a Scottish title',
+        l3: 'Win multiple Scottish titles / represent Scotland',
+        status: 'Not Started'
+      },
+
+      // CONTENT
+      {
+        id: 'youtube',
+        category: 'CONTENT',
+        title: 'YouTube Subscribers',
+        current: 7600,
+        target: 10000,
+        prefix: '',
+        unit: 'subs',
+        stepSmall: 100,
+        stepLarge: 500,
+        l1: '10,000 YouTube subscribers',
+        l2: '20,000 YouTube subscribers',
+        l3: '35,000+ YouTube subscribers',
+        status: 'In Progress'
+      },
+      {
+        id: 'instagram',
+        category: 'CONTENT',
+        title: 'Instagram Followers',
+        current: 6500,
+        target: 12000,
+        prefix: '',
+        unit: 'followers',
+        stepSmall: 100,
+        stepLarge: 500,
+        l1: '12,000 Instagram followers',
+        l2: '20,000 Instagram followers',
+        l3: '35,000+ Instagram followers',
+        status: 'In Progress'
+      },
+
+      // BUSINESS
+      {
+        id: 'coaching-income',
+        category: 'BUSINESS',
+        title: 'Coaching Income',
+        current: 3000,
+        target: 4000,
+        prefix: '£',
+        unit: '/mo',
+        stepSmall: 150,
+        stepLarge: 500,
+        l1: 'Consistent £4,000/month from coaching',
+        l2: 'Consistent £5,000/month from coaching',
+        l3: 'Consistent £6,500+/month from coaching & plans',
+        status: 'In Progress'
+      },
+      {
+        id: 'brand-contract',
+        category: 'BUSINESS',
+        title: 'Paid Brand Contract',
+        current: 0,
+        target: 1,
+        prefix: '',
+        unit: 'contract',
+        stepSmall: 1,
+        stepLarge: 1,
+        l1: 'Get 1 paid brand contract',
+        l2: 'Get 2+ paid brand contracts (or £2,500+ total)',
+        l3: 'Get a £5,000+ paid brand retainer/contract',
+        status: 'Not Started'
+      },
+      {
+        id: 'editor-trial',
+        category: 'BUSINESS',
+        title: 'Video Editor Trial',
+        current: 0,
+        target: 1,
+        prefix: '',
+        unit: 'trial',
+        stepSmall: 1,
+        stepLarge: 1,
+        l1: 'Test out getting an editor (1–2 videos)',
+        l2: 'Hire a part-time editor for regular uploads',
+        l3: 'Outsource all editing & scale to 2+ videos/week',
+        status: 'Not Started'
+      },
+      {
+        id: 'meta-ads',
+        category: 'BUSINESS',
+        title: 'Meta Ads Trial',
+        current: 0,
+        target: 200,
+        prefix: '£',
+        unit: 'spent',
+        stepSmall: 25,
+        stepLarge: 100,
+        l1: 'Trial Meta ads (spend at least £200)',
+        l2: 'Scale profitable Meta ads (£500+ spend at positive ROI)',
+        l3: 'Build a self-funding Meta ad funnel bringing weekly clients',
+        status: 'Not Started'
+      },
+
+      // LIFE
+      {
+        id: 'new-countries',
+        category: 'LIFE',
+        title: 'New Countries',
+        current: 0,
+        target: 1,
+        prefix: '',
+        unit: 'country',
+        stepSmall: 1,
+        stepLarge: 1,
+        l1: 'Travel to 1 new country',
+        l2: 'Travel to 2 new countries',
+        l3: 'Travel to 3+ new countries',
+        status: 'Not Started'
+      },
+      {
+        id: 'fun-list',
+        category: 'LIFE',
+        title: 'Fun List',
+        current: 0,
+        target: 6,
+        prefix: '',
+        unit: 'items',
+        stepSmall: 1,
+        stepLarge: 2,
+        l1: 'Check 6 things off the Fun List',
+        l2: 'Check 10 things off the Fun List',
+        l3: 'Complete the entire Fun List (14/14)',
+        status: 'In Progress'
+      },
+      {
+        id: 'skye-trip',
+        category: 'LIFE',
+        title: 'Scotland Road Trip',
+        current: 0,
+        target: 1,
+        prefix: '',
+        unit: 'trip',
+        stepSmall: 1,
+        stepLarge: 1,
+        l1: 'Take a weekend road trip in Scotland (Skye)',
+        l2: 'Take a full 4–5 day road trip in Scotland (Skye + Highlands)',
+        l3: 'Do a full NC500 + Skye road trip',
+        status: 'Not Started'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'ryan_2027_goals_v1';
+    const THEME_KEY = 'ryan_2027_theme_v1';
+
+    let goals = [];
+    let activeCategoryFilter = 'ALL';
+    let selectedGoalId = null;
+    let editingGoalId = null;
+    let expandedCards = {}; // tracks which cards have their inactive tiers expanded
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            goals = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to read goals from localStorage:', e);
+      }
+      goals = JSON.parse(JSON.stringify(DEFAULT_GOALS));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(goals));
+      } catch (e) {
+        console.error('Failed to save goals:', e);
+      }
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    }
+
+    // =========================================================================
+    // 3. HELPER FORMATTING & ACTIVE TIER LOGIC
+    // =========================================================================
+    function formatNumber(num) {
+      return Number(num).toLocaleString('en-GB');
+    }
+
+    function formatCompact(num) {
+      if (num >= 1000) {
+        return (num % 1000 === 0) ? `${num / 1000}K` : `${(num / 1000).toFixed(1)}K`;
+      }
+      return String(num);
+    }
+
+    function formatValue(goal, val) {
+      const prefix = goal.prefix || '';
+      const unit = goal.unit ? ` ${goal.unit}` : '';
+      return `${prefix}${formatNumber(val)}${unit}`;
+    }
+
+    function getGoalPct(goal) {
+      if (!goal.target || goal.target <= 0) return 0;
+      const raw = (Number(goal.current) / Number(goal.target)) * 100;
+      return Math.max(0, Math.min(100, Math.round(raw)));
+    }
+
+    // Determines which tier (1, 2, 3, or 4 = all completed) is currently active
+    function getActiveTierInfo(goal) {
+      switch (goal.status) {
+        case 'Level 1 Hit':
+          return { activeTier: 2, completedUpTo: 1, allDone: false };
+        case 'Level 2 Hit':
+          return { activeTier: 3, completedUpTo: 2, allDone: false };
+        case 'Level 3 Hit':
+          return { activeTier: 4, completedUpTo: 3, allDone: true };
+        default:
+          return { activeTier: 1, completedUpTo: 0, allDone: false };
+      }
+    }
+
+    function getStatusBadgeStyle(status) {
+      switch (status) {
+        case 'Level 1 Hit':
+          return 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30';
+        case 'Level 2 Hit':
+          return 'bg-blue-500/15 text-blue-500 border-blue-500/30';
+        case 'Level 3 Hit':
+          return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
+        case 'In Progress':
+          return 'bg-amber-500/15 text-amber-500 border-amber-500/30';
+        default:
+          return 'bg-zinc-500/15 text-zinc-500 dark:text-zinc-400 border-zinc-500/20';
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERING ENGINE
+    // =========================================================================
+    function renderAll() {
+      renderHero();
+      renderFilterPills();
+      renderGoalSections();
+      if (selectedGoalId) {
+        renderSheetContents();
+      }
+    }
+
+    function renderHero() {
+      const totalGoals = goals.length;
+      const hitCount = goals.filter(g =>
+        g.status === 'Level 1 Hit' || g.status === 'Level 2 Hit' || g.status === 'Level 3 Hit'
+      ).length;
+
+      const avgPct = totalGoals > 0
+        ? Math.round(goals.reduce((acc, g) => acc + getGoalPct(g), 0) / totalGoals)
+        : 0;
+
+      document.getElementById('heroOverallPct').textContent = `${avgPct}%`;
+      document.getElementById('heroGoalsHit').textContent = hitCount;
+      document.getElementById('heroGoalsTotal').textContent = `/${totalGoals}`;
+      document.getElementById('heroMasterBar').style.width = `${avgPct}%`;
+
+      // Update mini KPI cards if those goals exist
+      const yt = goals.find(g => g.id === 'youtube');
+      if (yt) {
+        document.getElementById('heroYtStat').textContent = `${formatCompact(yt.current)} / ${formatCompact(yt.target)}`;
+      }
+      const coach = goals.find(g => g.id === 'coaching-income');
+      if (coach) {
+        document.getElementById('heroCoachStat').textContent = `£${formatCompact(coach.current)} / £${formatCompact(coach.target)}`;
+      }
+      const ig = goals.find(g => g.id === 'instagram');
+      if (ig) {
+        document.getElementById('heroIgStat').textContent = `${formatCompact(ig.current)} / ${formatCompact(ig.target)}`;
+      }
+    }
+
+    function renderFilterPills() {
+      const filters = [
+        { key: 'ALL', label: 'All (12)' },
+        { key: 'RUNNING', label: 'Running' },
+        { key: 'CONTENT', label: 'Content' },
+        { key: 'BUSINESS', label: 'Business' },
+        { key: 'LIFE', label: 'Life' }
+      ];
+
+      // Update dynamic count on All pill
+      filters[0].label = `All (${goals.length})`;
+
+      const container = document.getElementById('categoryFilterBar');
+      container.innerHTML = filters.map(f => {
+        const isActive = activeCategoryFilter === f.key;
+        const activeClasses = 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-sm';
+        const inactiveClasses = 'bg-white dark:bg-[#1C1C1E] text-zinc-600 dark:text-zinc-400 border border-zinc-200/80 dark:border-zinc-800';
+        return `
+          <button onclick="setFilter('${f.key}')"
+            class="ios-press px-3.5 py-1.5 rounded-full text-[13px] font-bold whitespace-nowrap transition-colors ${isActive ? activeClasses : inactiveClasses}">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderGoalSections() {
+      const container = document.getElementById('goalsContainer');
+      const categories = activeCategoryFilter === 'ALL'
+        ? ['RUNNING', 'CONTENT', 'BUSINESS', 'LIFE']
+        : [activeCategoryFilter];
+
+      let html = '';
+
+      categories.forEach(catKey => {
+        const catGoals = goals.filter(g => g.category === catKey);
+        if (catGoals.length === 0) return;
+
+        const meta = CATEGORY_META[catKey];
+        const catAvg = Math.round(catGoals.reduce((sum, g) => sum + getGoalPct(g), 0) / catGoals.length);
+
+        html += `
+          <div>
+            <!-- High-Contrast Category Banner -->
+            <div class="flex items-center justify-between px-3.5 py-2.5 mb-2.5 rounded-2xl bg-zinc-900 dark:bg-[#1C1C1E] text-white border border-zinc-800 shadow-sm">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg ${meta.badgeBg} flex items-center justify-center">
+                  ${meta.icon}
+                </span>
+                <span class="text-[13px] font-black tracking-[0.12em] uppercase">${meta.label}</span>
+              </div>
+              <span class="text-[12px] font-extrabold ${meta.accentText}">${catAvg}% avg</span>
+            </div>
+
+            <!-- Category Goal Cards -->
+            <div class="space-y-3">
+              ${catGoals.map(goal => renderGoalCard(goal, meta)).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderGoalCard(goal, meta) {
+      const pct = getGoalPct(goal);
+      const { activeTier, completedUpTo, allDone } = getActiveTierInfo(goal);
+      const isExpanded = !!expandedCards[goal.id];
+
+      const tiers = [
+        { num: 1, tag: 'LEVEL 1', text: goal.l1 },
+        { num: 2, tag: 'LEVEL 2', text: goal.l2 },
+        { num: 3, tag: 'LEVEL 3', text: goal.l3 }
+      ];
+
+      // Determine bar color
+      let barColor = 'bg-amber-500';
+      if (allDone || pct >= 100 || completedUpTo >= 1) {
+        barColor = 'bg-emerald-500';
+      }
+
+      // Render active tier spotlight + optional inactive tiers
+      const activeTierObj = tiers.find(t => t.num === activeTier) || tiers[2];
+      const otherTiers = tiers.filter(t => t.num !== activeTierObj.num);
+
+      let spotlightHtml = '';
+      if (allDone) {
+        spotlightHtml = `
+          <div class="rounded-2xl bg-emerald-500/15 border border-emerald-500/40 p-3 flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-500 text-zinc-950 font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">★</span>
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] font-black uppercase tracking-wider text-emerald-500 mb-0.5">ALL 3 LEVELS CRUSHED</div>
+              <p class="text-[13px] font-bold text-zinc-900 dark:text-white leading-snug">${goal.l3}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        spotlightHtml = `
+          <div class="rounded-2xl bg-amber-500/12 dark:bg-amber-500/15 border border-amber-500/45 p-3 flex items-start gap-2.5">
+            <span class="px-1.5 py-0.5 rounded-md bg-amber-500 text-zinc-950 font-black text-[10px] tracking-wider shrink-0 mt-0.5">L${activeTierObj.num}</span>
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-0.5">Active Target</div>
+              <p class="text-[13.5px] font-bold text-zinc-900 dark:text-white leading-snug">${activeTierObj.text}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      // Collapsible inactive tiers stack
+      const inactiveStackHtml = isExpanded ? `
+        <div class="mt-2 space-y-1.5 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80">
+          ${tiers.map(t => {
+            if (!allDone && t.num === activeTier) return '';
+            const isHit = t.num <= completedUpTo || allDone;
+            return `
+              <div class="flex items-start gap-2 px-2.5 py-1.5 rounded-xl ${isHit ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-zinc-100/80 dark:bg-[#1C1C1E]/60 text-zinc-500 dark:text-zinc-400'}">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">${isHit ? '✓ L' + t.num : 'L' + t.num}</span>
+                <span class="text-[12px] font-medium leading-snug">${t.text}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <article onclick="openGoalModal('${goal.id}')"
+          class="ios-press cursor-pointer rounded-[22px] bg-white dark:bg-[#141416] border border-zinc-200/80 dark:border-zinc-800/90 border-l-4 ${meta.borderAccent} p-4 shadow-sm">
+
+          <!-- Top Row: Title + Status Pill -->
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-[16px] font-extrabold tracking-tight text-zinc-900 dark:text-white truncate">${goal.title}</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${getStatusBadgeStyle(goal.status)}">
+              ${goal.status}
+            </span>
+          </div>
+
+          <!-- Progress Numbers & Animated Bar -->
+          <div class="mb-3">
+            <div class="flex items-baseline justify-between text-[12px] mb-1.5">
+              <span class="font-bold text-zinc-700 dark:text-zinc-300">
+                ${formatValue(goal, goal.current)} <span class="text-zinc-400 dark:text-zinc-500 font-medium">/ ${formatValue(goal, goal.target)}</span>
+              </span>
+              <span class="font-black ${pct >= 100 ? 'text-emerald-500' : 'text-amber-500'}">${pct}%</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+              <div class="progress-fill h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+
+          <!-- Active Target Spotlight -->
+          ${spotlightHtml}
+
+          <!-- Expand / Collapse All Tiers Button -->
+          <div class="mt-2.5 flex items-center justify-between">
+            <button type="button" onclick="toggleCardTiers(event, '${goal.id}')"
+              class="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 flex items-center gap-1 py-0.5">
+              <span>${isExpanded ? 'Hide 3-tier ladder' : 'See Level 1 → 3 ladder'}</span>
+              <svg class="w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">Tap to update →</span>
+          </div>
+
+          ${inactiveStackHtml}
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 5. INTERACTIONS & BOTTOM SHEET CONTROLS
+    // =========================================================================
+    function setFilter(cat) {
+      activeCategoryFilter = cat;
+      renderFilterPills();
+      renderGoalSections();
+    }
+
+    function toggleCardTiers(e, goalId) {
+      e.stopPropagation();
+      expandedCards[goalId] = !expandedCards[goalId];
+      renderGoalSections();
+    }
+
+    function openGoalModal(goalId) {
+      selectedGoalId = goalId;
+      const modal = document.getElementById('goalModal');
+      const backdrop = document.getElementById('goalBackdrop');
+      const sheet = document.getElementById('goalSheet');
+
+      renderSheetContents();
+      modal.classList.remove('hidden');
+
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeGoalModal() {
+      const modal = document.getElementById('goalModal');
+      const backdrop = document.getElementById('goalBackdrop');
+      const sheet = document.getElementById('goalSheet');
+
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        selectedGoalId = null;
+      }, 300);
+    }
+
+    function renderSheetContents() {
+      const goal = goals.find(g => g.id === selectedGoalId);
+      if (!goal) return;
+
+      const meta = CATEGORY_META[goal.category] || CATEGORY_META.RUNNING;
+      const pct = getGoalPct(goal);
+      const { activeTier, completedUpTo, allDone } = getActiveTierInfo(goal);
+
+      const badge = document.getElementById('sheetCategoryBadge');
+      badge.textContent = meta.label;
+      badge.className = `inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1 ${meta.badgeBg}`;
+
+      document.getElementById('sheetGoalTitle').textContent = goal.title;
+      document.getElementById('sheetCurrentDisplay').textContent = `${formatValue(goal, goal.current)} / ${formatValue(goal, goal.target)}`;
+      document.getElementById('sheetPctDisplay').textContent = `${pct}%`;
+
+      const bar = document.getElementById('sheetProgressBar');
+      bar.style.width = `${pct}%`;
+      bar.className = `progress-fill h-full rounded-full ${pct >= 100 || completedUpTo >= 1 ? 'bg-emerald-500' : 'bg-amber-500'}`;
+
+      const input = document.getElementById('sheetCurrentInput');
+      if (document.activeElement !== input) {
+        input.value = goal.current;
+      }
+
+      // Configure smart +/- buttons based on goal scale
+      const small = goal.stepSmall || 1;
+      const large = goal.stepLarge || 5;
+      const prefix = goal.prefix || '';
+
+      document.getElementById('btnDec').textContent = `-${prefix}${formatNumber(small)}`;
+      document.getElementById('btnDec').onclick = () => adjustCurrent(-small);
+
+      document.getElementById('btnIncSmall').textContent = `+${prefix}${formatNumber(small)}`;
+      document.getElementById('btnIncSmall').onclick = () => adjustCurrent(small);
+
+      const btnLarge = document.getElementById('btnIncLarge');
+      if (large === small) {
+        btnLarge.classList.add('hidden');
+      } else {
+        btnLarge.classList.remove('hidden');
+        btnLarge.textContent = `+${prefix}${formatNumber(large)}`;
+        btnLarge.onclick = () => adjustCurrent(large);
+      }
+
+      // Status Pills
+      const statusContainer = document.getElementById('sheetStatusPills');
+      statusContainer.innerHTML = STATUS_OPTIONS.map((st, idx) => {
+        const isSelected = goal.status === st;
+        const spanFull = idx === STATUS_OPTIONS.length - 1 ? 'col-span-2' : '';
+        const selectedStyle = 'bg-amber-500 text-zinc-950 border-amber-500 font-extrabold shadow-sm';
+        const unselectedStyle = 'bg-zinc-100 dark:bg-[#1C1C1E] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 font-bold';
+        return `
+          <button type="button" onclick="setGoalStatus('${st}')"
+            class="ios-press ${spanFull} h-10 px-3 rounded-xl border text-[13px] transition-colors ${isSelected ? selectedStyle : unselectedStyle}">
+            ${st}
+          </button>
+        `;
+      }).join('');
+
+      // 3-Tier Roadmap inside sheet
+      const tiers = [
+        { num: 1, sub: LEVEL_SUBTITLES[1], text: goal.l1 },
+        { num: 2, sub: LEVEL_SUBTITLES[2], text: goal.l2 },
+        { num: 3, sub: LEVEL_SUBTITLES[3], text: goal.l3 }
+      ];
+
+      document.getElementById('sheetTierList').innerHTML = tiers.map(t => {
+        const isHit = t.num <= completedUpTo || allDone;
+        const isActive = !allDone && t.num === activeTier;
+
+        let cardStyle = 'bg-zinc-100/80 dark:bg-[#1C1C1E]/70 border-zinc-200/70 dark:border-zinc-800 opacity-70';
+        let labelColor = 'text-zinc-500 dark:text-zinc-400';
+        let badgeTxt = `Level ${t.num}`;
+
+        if (isHit) {
+          cardStyle = 'bg-emerald-500/12 border-emerald-500/40';
+          labelColor = 'text-emerald-500';
+          badgeTxt = `✓ Level ${t.num} Hit`;
+        } else if (isActive) {
+          cardStyle = 'bg-amber-500/15 border-amber-500/60 shadow-sm';
+          labelColor = 'text-amber-600 dark:text-amber-400';
+          badgeTxt = `★ Active — Level ${t.num}`;
+        }
+
+        return `
+          <div class="rounded-2xl border p-3 ${cardStyle}">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider ${labelColor} mb-0.5">${badgeTxt}</div>
+            <div class="text-[13.5px] font-bold text-zinc-900 dark:text-white leading-snug mb-1">${t.text}</div>
+            <div class="text-[11px] italic text-zinc-500 dark:text-zinc-400">${t.sub.replace(/^Level \d:\s*/, '')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function adjustCurrent(delta) {
+      const goal = goals.find(g => g.id === selectedGoalId);
+      if (!goal) return;
+
+      const nextVal = Math.max(0, Number(goal.current) + Number(delta));
+      goal.current = nextVal;
+
+      // Auto-advance status cleanly when crossing thresholds
+      if (goal.current > 0 && goal.status === 'Not Started') {
+        goal.status = 'In Progress';
+      }
+      if (goal.current >= goal.target && (goal.status === 'Not Started' || goal.status === 'In Progress')) {
+        goal.status = 'Level 1 Hit';
+        showToast(`🔥 ${goal.title}: Level 1 Hit!`);
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function handleDirectInput(val) {
+      const goal = goals.find(g => g.id === selectedGoalId);
+      if (!goal) return;
+
+      const parsed = parseFloat(val);
+      goal.current = isNaN(parsed) ? 0 : Math.max(0, parsed);
+
+      if (goal.current > 0 && goal.status === 'Not Started') {
+        goal.status = 'In Progress';
+      }
+      saveState();
+      renderHero();
+      renderGoalSections();
+
+      // Update sheet readouts without overwriting active input
+      const pct = getGoalPct(goal);
+      document.getElementById('sheetCurrentDisplay').textContent = `${formatValue(goal, goal.current)} / ${formatValue(goal, goal.target)}`;
+      document.getElementById('sheetPctDisplay').textContent = `${pct}%`;
+      document.getElementById('sheetProgressBar').style.width = `${pct}%`;
+    }
+
+    function setGoalStatus(newStatus) {
+      const goal = goals.find(g => g.id === selectedGoalId);
+      if (!goal) return;
+
+      goal.status = newStatus;
+      if ((newStatus === 'Level 1 Hit' || newStatus === 'Level 2 Hit' || newStatus === 'Level 3 Hit') && goal.current < goal.target) {
+        goal.current = goal.target;
+      }
+
+      saveState();
+      renderAll();
+      showToast(`Status: ${newStatus}`);
+    }
+
+    // =========================================================================
+    // 6. ADD / EDIT / DELETE / RESET MODALS
+    // =========================================================================
+    function openAddModal() {
+      editingGoalId = null;
+      document.getElementById('formModalTitle').textContent = 'Add 2027 Goal';
+      document.getElementById('btnDeleteGoal').classList.add('hidden');
+      document.getElementById('goalForm').reset();
+      document.getElementById('formCurrent').value = 0;
+      document.getElementById('formTarget').value = 1;
+      document.getElementById('formModal').classList.remove('hidden');
+    }
+
+    function openEditTargetModal() {
+      const goal = goals.find(g => g.id === selectedGoalId);
+      if (!goal) return;
+
+      editingGoalId = goal.id;
+      document.getElementById('formModalTitle').textContent = 'Edit Goal & Targets';
+      document.getElementById('btnDeleteGoal').classList.remove('hidden');
+
+      document.getElementById('formCategory').value = goal.category;
+      document.getElementById('formTitle').value = goal.title;
+      document.getElementById('formPrefix').value = goal.prefix || '';
+      document.getElementById('formCurrent').value = goal.current;
+      document.getElementById('formTarget').value = goal.target;
+      document.getElementById('formUnit').value = goal.unit || '';
+      document.getElementById('formL1').value = goal.l1;
+      document.getElementById('formL2').value = goal.l2;
+      document.getElementById('formL3').value = goal.l3;
+
+      document.getElementById('formModal').classList.remove('hidden');
+    }
+
+    function closeFormModal() {
+      document.getElementById('formModal').classList.add('hidden');
+      editingGoalId = null;
+    }
+
+    function saveGoalForm(e) {
+      e.preventDefault();
+      const cat = document.getElementById('formCategory').value;
+      const title = document.getElementById('formTitle').value.trim();
+      const prefix = document.getElementById('formPrefix').value.trim();
+      const current = Math.max(0, parseFloat(document.getElementById('formCurrent').value) || 0);
+      const target = Math.max(1, parseFloat(document.getElementById('formTarget').value) || 1);
+      const unit = document.getElementById('formUnit').value.trim();
+      const l1 = document.getElementById('formL1').value.trim();
+      const l2 = document.getElementById('formL2').value.trim();
+      const l3 = document.getElementById('formL3').value.trim();
+
+      // Auto-pick smart increment steps
+      const stepSmall = target >= 5000 ? 100 : target >= 500 ? 50 : target >= 100 ? 10 : 1;
+      const stepLarge = target >= 5000 ? 500 : target >= 500 ? 250 : target >= 100 ? 50 : target >= 5 ? 2 : 1;
+
+      if (editingGoalId) {
+        const goal = goals.find(g => g.id === editingGoalId);
+        if (goal) {
+          goal.category = cat;
+          goal.title = title;
+          goal.prefix = prefix;
+          goal.current = current;
+          goal.target = target;
+          goal.unit = unit;
+          goal.l1 = l1;
+          goal.l2 = l2;
+          goal.l3 = l3;
+          goal.stepSmall = stepSmall;
+          goal.stepLarge = stepLarge;
+        }
+        showToast('Goal updated');
+      } else {
+        goals.push({
+          id: 'goal-' + Date.now(),
+          category: cat,
+          title,
+          current,
+          target,
+          prefix,
+          unit,
+          stepSmall,
+          stepLarge,
+          l1,
+          l2,
+          l3,
+          status: current > 0 ? 'In Progress' : 'Not Started'
+        });
+        showToast('New goal added');
+      }
+
+      saveState();
+      closeFormModal();
+      renderAll();
+    }
+
+    function deleteCurrentGoal() {
+      if (!editingGoalId) return;
+      goals = goals.filter(g => g.id !== editingGoalId);
+      saveState();
+      closeFormModal();
+      closeGoalModal();
+      renderAll();
+      showToast('Goal deleted');
+    }
+
+    function openInstallModal() {
+      document.getElementById('installModal').classList.remove('hidden');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.add('hidden');
+    }
+
+    function confirmResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function performReset() {
+      goals = JSON.parse(JSON.stringify(DEFAULT_GOALS));
+      saveState();
+      closeResetModal();
+      closeGoalModal();
+      renderAll();
+      showToast('Reset to Life Planner defaults');
+    }
+
+    // =========================================================================
+    // 7. TOAST & LIVE CLOCK
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden', 'toast-animate');
+      void banner.offsetWidth; // trigger reflow
+      banner.classList.add('toast-animate');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const clockEl = document.getElementById('iosClock');
+      if (clockEl) clockEl.textContent = `${hrs}:${mins}`;
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadState();
+      renderAll();
+      updateClock();
+      setInterval(updateClock, 30000);
+    });
+  </script>
+</body>
+</html>
