@@ -73,6 +73,9 @@
             --gold-border: rgba(245, 158, 11, 0.45);
             --green: #10b981;
             --green-bg: rgba(16, 185, 129, 0.14);
+            --purple: #a855f7;
+            --purple-bg: rgba(168, 85, 247, 0.14);
+            --purple-border: rgba(168, 85, 247, 0.45);
             --red: #f43f5e;
             --blue: #3b82f6;
         }
@@ -89,7 +92,7 @@
             color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
             padding-top: env(safe-area-inset-top);
-            padding-bottom: calc(env(safe-area-inset-bottom) + 40px);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 86px);
             min-height: 100vh;
             overflow-x: hidden;
         }
@@ -450,6 +453,12 @@
             background: rgba(16, 185, 129, 0.14);
         }
 
+        .status-pill.l4-hit {
+            color: #e9d5ff;
+            border-color: var(--purple-border);
+            background: var(--purple-bg);
+        }
+
         .goal-stats {
             display: flex;
             justify-content: space-between;
@@ -495,6 +504,10 @@
             background: linear-gradient(90deg, #059669, #34d399);
         }
 
+        .goal-fill.l4 {
+            background: linear-gradient(90deg, #7e22ce, #c084fc);
+        }
+
         /* Active Target Box */
         .active-box {
             background: var(--gold-bg);
@@ -505,6 +518,11 @@
             align-items: center;
             gap: 12px;
             cursor: pointer;
+        }
+
+        .active-box.l4-active {
+            background: var(--purple-bg);
+            border-color: var(--purple-border);
         }
 
         .active-box.all-done {
@@ -522,6 +540,10 @@
             flex-shrink: 0;
         }
 
+        .active-box.l4-active .lvl-badge {
+            background: #c084fc;
+        }
+
         .active-box.all-done .lvl-badge {
             background: var(--green);
         }
@@ -537,6 +559,10 @@
             color: var(--gold-bright);
             text-transform: uppercase;
             margin-bottom: 3px;
+        }
+
+        .active-box.l4-active .active-tag {
+            color: #d8b4fe;
         }
 
         .active-box.all-done .active-tag {
@@ -620,6 +646,12 @@
             color: #fef3c7;
         }
 
+        .ladder-item.current-l4 {
+            border-color: var(--purple-border);
+            background: var(--purple-bg);
+            color: #f3e8ff;
+        }
+
         .ladder-item.done {
             border-color: rgba(16, 185, 129, 0.35);
             background: var(--green-bg);
@@ -632,6 +664,170 @@
             text-transform: uppercase;
             margin-bottom: 3px;
             opacity: 0.85;
+        }
+
+        /* HABITS VIEW STYLES */
+        .habit-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 15px 16px;
+            margin-bottom: 12px;
+        }
+
+        .habit-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .habit-info {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .habit-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .habit-meta {
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .streak-badge {
+            color: var(--gold-bright);
+            font-weight: 800;
+        }
+
+        .today-check-btn {
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-inner);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .today-check-btn.done {
+            background: var(--green-bg);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #6ee7b7;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .day-box {
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 7px 2px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .day-box:active {
+            transform: scale(0.94);
+        }
+
+        .day-box.today {
+            border-color: var(--gold-border);
+        }
+
+        .day-box.checked {
+            background: var(--green-bg);
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .day-name {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .day-box.checked .day-name {
+            color: #6ee7b7;
+        }
+
+        .day-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            background: rgba(255,255,255,0.04);
+            color: var(--dim);
+        }
+
+        .day-box.checked .day-circle {
+            background: var(--green);
+            color: #09090b;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(14, 14, 17, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 8px 16px calc(env(safe-area-inset-bottom) + 8px);
+            z-index: 40;
+        }
+
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px;
+            border-radius: 12px;
+            color: var(--dim);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-tab.active {
+            color: var(--gold-bright);
+        }
+
+        .nav-icon {
+            font-size: 18px;
+            line-height: 1;
         }
 
         /* Bottom Sheet Modal */
@@ -729,10 +925,16 @@
             margin-bottom: 12px;
         }
 
-        .grid-3 {
+        .grid-2 {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 8px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
         }
 
         .quick-row {
@@ -781,6 +983,24 @@
             border-color: var(--green);
             background: var(--green-bg);
             color: #a7f3d0;
+        }
+
+        .s-btn.active.purple {
+            border-color: var(--purple-border);
+            background: var(--purple-bg);
+            color: #f3e8ff;
+        }
+
+        .tier4-toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
         }
 
         /* Log History Box */
@@ -919,76 +1139,126 @@
 
 <header>
     <div>
-        <div class="eyebrow">LIFE PLANNER</div>
-        <h1>2027 Goals</h1>
+        <div class="eyebrow" id="page-eyebrow">LIFE PLANNER</div>
+        <h1 id="page-title">2027 Goals</h1>
     </div>
     <div class="header-actions">
         <button class="circle-btn" onclick="openSyncModal()" title="Google Sheets & iPad Sync">
             ☁️
             <span class="sync-dot" id="sync-dot"></span>
         </button>
-        <button class="circle-btn" onclick="resetGoals()" title="Reset to Spreadsheet Defaults">↺</button>
-        <button class="add-btn" onclick="openAddModal()">+ Goal</button>
+        <button class="circle-btn" id="reset-btn" onclick="handleReset()" title="Reset Defaults">↺</button>
+        <button class="add-btn" id="primary-add-btn" onclick="handlePrimaryAdd()">+ Goal</button>
     </div>
 </header>
 
-<div class="hero-wrap">
-    <div class="hero-card">
-        <div class="hero-top">
-            <div>
-                <div class="baseline-badge">
-                    <span class="baseline-dot"></span>
-                    <span id="hero-badge-txt">ACTIVE TIER<br>BENCHMARK</span>
+<!-- ==================== GOALS PAGE ==================== -->
+<div id="view-goals">
+    <div class="hero-wrap">
+        <div class="hero-card">
+            <div class="hero-top">
+                <div>
+                    <div class="baseline-badge">
+                        <span class="baseline-dot"></span>
+                        <span id="hero-badge-txt">ACTIVE TIER<br>BENCHMARK</span>
+                    </div>
+                    <div class="hero-big-num">
+                        <span class="pct" id="hero-pct">17%</span>
+                        <span class="lbl">overall progress</span>
+                    </div>
                 </div>
-                <div class="hero-big-num">
-                    <span class="pct" id="hero-pct">17%</span>
-                    <span class="lbl">overall progress</span>
+                <div class="goals-hit-box">
+                    <div class="goals-hit-label">GOALS<br>HIT</div>
+                    <div class="goals-hit-val" id="hero-hit"><span>0</span>/12</div>
                 </div>
             </div>
-            <div class="goals-hit-box">
-                <div class="goals-hit-label">GOALS<br>HIT</div>
-                <div class="goals-hit-val" id="hero-hit"><span>0</span>/12</div>
-            </div>
-        </div>
 
-        <div class="hero-track">
-            <div class="hero-fill" id="hero-fill" style="width: 17%"></div>
-            <div class="pace-marker" id="pace-marker" style="left: 0%"></div>
-        </div>
-
-        <div class="pace-row">
-            <span id="pace-text">2027 Pace: Week 1 of 52 (0% elapsed)</span>
-            <span class="pace-pill pace-ahead" id="pace-badge">Ahead of pace</span>
-        </div>
-
-        <div class="mini-kpis">
-            <div class="mini-card">
-                <div class="mini-title">YouTube Subs</div>
-                <div class="mini-val" id="mini-yt" style="color: var(--red)">7.6K / 10K</div>
+            <div class="hero-track">
+                <div class="hero-fill" id="hero-fill" style="width: 17%"></div>
+                <div class="pace-marker" id="pace-marker" style="left: 0%"></div>
             </div>
-            <div class="mini-card">
-                <div class="mini-title">Coaching / mo</div>
-                <div class="mini-val" id="mini-coach" style="color: var(--blue)">£3K / £4K</div>
+
+            <div class="pace-row">
+                <span id="pace-text">2027 Pace: Week 1 of 52 (0% elapsed)</span>
+                <span class="pace-pill pace-ahead" id="pace-badge">Ahead of pace</span>
             </div>
-            <div class="mini-card">
-                <div class="mini-title">IG Followers</div>
-                <div class="mini-val" id="mini-ig" style="color: var(--gold-bright)">6.5K / 12K</div>
+
+            <div class="mini-kpis">
+                <div class="mini-card">
+                    <div class="mini-title">YouTube Subs</div>
+                    <div class="mini-val" id="mini-yt" style="color: var(--red)">7.6K / 10K</div>
+                </div>
+                <div class="mini-card">
+                    <div class="mini-title">Coaching / mo</div>
+                    <div class="mini-val" id="mini-coach" style="color: var(--blue)">£3K / £4K</div>
+                </div>
+                <div class="mini-card">
+                    <div class="mini-title">IG Followers</div>
+                    <div class="mini-val" id="mini-ig" style="color: var(--gold-bright)">6.5K / 12K</div>
+                </div>
             </div>
         </div>
     </div>
+
+    <div class="filters" id="filter-bar">
+        <div class="pill active" data-cat="ALL">All (12)</div>
+        <div class="pill" data-cat="RUNNING">Running</div>
+        <div class="pill" data-cat="CONTENT">Content</div>
+        <div class="pill" data-cat="BUSINESS">Business</div>
+        <div class="pill" data-cat="LIFE">Life</div>
+    </div>
+
+    <main id="goals-container"></main>
 </div>
 
-<div class="filters" id="filter-bar">
-    <div class="pill active" data-cat="ALL">All (12)</div>
-    <div class="pill" data-cat="RUNNING">Running</div>
-    <div class="pill" data-cat="CONTENT">Content</div>
-    <div class="pill" data-cat="BUSINESS">Business</div>
-    <div class="pill" data-cat="LIFE">Life</div>
+<!-- ==================== HABITS PAGE ==================== -->
+<div id="view-habits" style="display:none;">
+    <div class="hero-wrap">
+        <div class="hero-card">
+            <div class="hero-top">
+                <div>
+                    <div class="baseline-badge">
+                        <span class="baseline-dot"></span>
+                        <span>DAILY & WEEKLY<br>CONSISTENCY</span>
+                    </div>
+                    <div class="hero-big-num">
+                        <span class="pct" id="habit-today-pct">0%</span>
+                        <span class="lbl">completed today</span>
+                    </div>
+                </div>
+                <div class="goals-hit-box">
+                    <div class="goals-hit-label">TODAY<br>DONE</div>
+                    <div class="goals-hit-val" id="habit-today-count"><span>0</span>/5</div>
+                </div>
+            </div>
+
+            <div class="hero-track">
+                <div class="hero-fill" id="habit-today-fill" style="width: 0%"></div>
+            </div>
+
+            <div class="pace-row" style="margin-bottom:0;">
+                <span id="habit-week-summary">7-Day Rolling Score: 0%</span>
+                <span class="pace-pill pace-ahead" id="habit-best-streak">Best Streak: 0d</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="section" id="habits-container"></main>
 </div>
 
-<main id="goals-container"></main>
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <button type="button" class="nav-tab active" id="nav-goals" onclick="switchTab('goals')">
+        <span class="nav-icon">🎯</span>
+        <span>2027 Goals</span>
+    </button>
+    <button type="button" class="nav-tab" id="nav-habits" onclick="switchTab('habits')">
+        <span class="nav-icon">🔥</span>
+        <span>Habits</span>
+    </button>
+</nav>
 
-<!-- Edit / Add Bottom Sheet -->
+<!-- ==================== GOAL EDIT / ADD MODAL ==================== -->
 <div class="modal-backdrop" id="modal" onclick="closeModal(event)">
     <div class="sheet" onclick="event.stopPropagation()">
         <div class="handle"></div>
@@ -1006,14 +1276,34 @@
 
         <div id="new-goal-fields" style="display:none;">
             <label class="lbl-small">Goal Name</label>
-            <input type="text" class="inp" id="m-new-name" placeholder="e.g. Sub-63 Half Marathon">
-            <label class="lbl-small">Category</label>
-            <select class="inp" id="m-new-cat">
-                <option value="RUNNING">RUNNING</option>
-                <option value="CONTENT">CONTENT</option>
-                <option value="BUSINESS">BUSINESS</option>
-                <option value="LIFE">LIFE</option>
-            </select>
+            <input type="text" class="inp" id="m-new-name" placeholder="e.g. Sub-63 Half Marathon or 55,000 Miles">
+
+            <div class="grid-2">
+                <div>
+                    <label class="lbl-small">Category</label>
+                    <select class="inp" id="m-new-cat">
+                        <option value="RUNNING">RUNNING</option>
+                        <option value="CONTENT">CONTENT</option>
+                        <option value="BUSINESS">BUSINESS</option>
+                        <option value="LIFE">LIFE</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="lbl-small">Unit Label</label>
+                    <input type="text" class="inp" id="m-new-unit" placeholder="e.g. races, £, subs">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label class="lbl-small">Prefix (Optional)</label>
+                    <input type="text" class="inp" id="m-new-prefix" placeholder="e.g. £ or leave blank">
+                </div>
+                <div>
+                    <label class="lbl-small">Quick + Step</label>
+                    <input type="number" class="inp" id="m-new-step" value="1" step="any">
+                </div>
+            </div>
         </div>
 
         <label class="lbl-small" id="m-curr-lbl">Current Progress</label>
@@ -1021,11 +1311,12 @@
 
         <div class="quick-row" id="m-quick"></div>
 
-        <label class="lbl-small">Numeric Targets (Level 1 / Level 2 / Level 3)</label>
-        <div class="grid-3">
+        <label class="lbl-small">Numeric Targets (L1 / L2 / L3 / Optional L4)</label>
+        <div class="grid-4">
             <input type="number" class="inp" id="m-t1" step="any" placeholder="L1">
             <input type="number" class="inp" id="m-t2" step="any" placeholder="L2">
             <input type="number" class="inp" id="m-t3" step="any" placeholder="L3">
+            <input type="number" class="inp" id="m-t4" step="any" placeholder="L4">
         </div>
 
         <label class="lbl-small">Status</label>
@@ -1034,7 +1325,30 @@
             <button type="button" class="s-btn" data-status="In Progress">In Progress</button>
             <button type="button" class="s-btn green" data-status="Level 1 Hit">Level 1 Hit</button>
             <button type="button" class="s-btn green" data-status="Level 2 Hit">Level 2 Hit</button>
-            <button type="button" class="s-btn green" data-status="Level 3 Hit" style="grid-column: span 2;">Level 3 Hit (All Complete)</button>
+            <button type="button" class="s-btn green" data-status="Level 3 Hit">Level 3 Hit</button>
+            <button type="button" class="s-btn purple" id="s-btn-l4" data-status="Level 4 Hit">Level 4 Hit (God Tier)</button>
+        </div>
+
+        <label class="lbl-small">Level 1 Target Description</label>
+        <input type="text" class="inp" id="m-l1" placeholder="e.g. Level 1 milestone">
+
+        <label class="lbl-small">Level 2 Target Description</label>
+        <input type="text" class="inp" id="m-l2" placeholder="e.g. Level 2 milestone">
+
+        <label class="lbl-small">Level 3 Target Description</label>
+        <input type="text" class="inp" id="m-l3" placeholder="e.g. Level 3 milestone">
+
+        <div class="tier4-toggle-row" onclick="toggleTier4Editor()">
+            <div>
+                <div style="font-size:13px; font-weight:800; color:#e9d5ff;">⚡ Level 4 Stretch Tier (Optional)</div>
+                <div style="font-size:11px; color:var(--muted);">Add a 4th tier above Level 3 for this goal</div>
+            </div>
+            <span id="t4-toggle-state" style="font-size:12px; font-weight:800; color:#c084fc;">OFF</span>
+        </div>
+
+        <div id="tier4-fields" style="display:none;">
+            <label class="lbl-small" style="color:#d8b4fe;">Level 4 Stretch Target Description</label>
+            <input type="text" class="inp" id="m-l4" placeholder="e.g. Sub-2:08 Marathon or £10K/mo">
         </div>
 
         <div id="m-log-section">
@@ -1046,20 +1360,53 @@
             <div class="log-list" id="m-log-list"></div>
         </div>
 
-        <label class="lbl-small">Level 1: What the fuck are you doing if not these?</label>
-        <input type="text" class="inp" id="m-l1">
-
-        <label class="lbl-small">Level 2: You've made progress this year, well done</label>
-        <input type="text" class="inp" id="m-l2">
-
-        <label class="lbl-small">Level 3: See what actually happens when you stop doom scrolling</label>
-        <input type="text" class="inp" id="m-l3">
-
         <button type="button" class="primary-btn" onclick="saveGoal()">Save Changes</button>
     </div>
 </div>
 
-<!-- Cloud Sync Modal -->
+<!-- ==================== HABIT EDIT / ADD MODAL ==================== -->
+<div class="modal-backdrop" id="habit-modal" onclick="closeHabitModal(event)">
+    <div class="sheet" onclick="event.stopPropagation()">
+        <div class="handle"></div>
+        <div class="sheet-top-bar">
+            <div>
+                <h2 id="hm-title">New Habit</h2>
+                <div class="sheet-sub" id="hm-sub">DAILY / WEEKLY TRACKER</div>
+            </div>
+            <div class="reorder-group" id="hm-manage-btns">
+                <button type="button" class="mini-act-btn" onclick="moveHabit(-1)" title="Move Up">↑</button>
+                <button type="button" class="mini-act-btn" onclick="moveHabit(1)" title="Move Down">↓</button>
+                <button type="button" class="mini-act-btn danger" onclick="deleteHabit()" title="Delete Habit">✕</button>
+            </div>
+        </div>
+
+        <label class="lbl-small">Habit Name</label>
+        <input type="text" class="inp" id="hm-name" placeholder="e.g. S&C / Mobility or No Caffeine After 12 PM">
+
+        <div class="grid-2">
+            <div>
+                <label class="lbl-small">Icon (Emoji)</label>
+                <input type="text" class="inp" id="hm-icon" value="🔥" maxlength="4">
+            </div>
+            <div>
+                <label class="lbl-small">Weekly Target (Days/Wk)</label>
+                <select class="inp" id="hm-target">
+                    <option value="7">7 days / week (Daily)</option>
+                    <option value="6">6 days / week</option>
+                    <option value="5">5 days / week</option>
+                    <option value="4">4 days / week</option>
+                    <option value="3">3 days / week</option>
+                    <option value="2">2 days / week</option>
+                    <option value="1">1 day / week</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="saveHabit()">Save Habit</button>
+    </div>
+</div>
+
+<!-- ==================== CLOUD SYNC MODAL ==================== -->
 <div class="modal-backdrop" id="sync-modal" onclick="closeSyncModal(event)">
     <div class="sheet" onclick="event.stopPropagation()">
         <div class="handle"></div>
@@ -1067,7 +1414,7 @@
         <div class="sheet-sub" id="sync-status-txt">LOCAL DEVICE ONLY</div>
 
         <p style="font-size:13px; color:var(--muted); line-height:1.45; margin-bottom:14px;">
-            Paste a Google Apps Script Web App URL below to sync your progress across your iPhone, iPad, and Life Planner Google Sheet automatically.
+            Paste a Google Apps Script Web App URL below to sync both your Goals and Habits across your iPhone, iPad, and Life Planner Google Sheet automatically.
         </p>
 
         <label class="lbl-small">Apps Script Web App URL</label>
@@ -1080,18 +1427,18 @@
             <label class="lbl-small">1-Minute Google Sheet Bridge Script (Extensions → Apps Script)</label>
             <div class="code-box" id="gas-snippet">function doGet(e) {
   const props = PropertiesService.getScriptProperties();
-  const data = props.getProperty('GOALS_JSON') || '[]';
+  const data = props.getProperty('PLANNER_2027_JSON') || '{}';
   return ContentService.createTextOutput(data).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
   const props = PropertiesService.getScriptProperties();
   const payload = JSON.parse(e.postData.contents);
-  props.setProperty('GOALS_JSON', JSON.stringify(payload.goals));
+  props.setProperty('PLANNER_2027_JSON', JSON.stringify(payload));
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName('2027 Goals') || ss.getSheets()[0];
   if (sheet && Array.isArray(payload.goals)) {
-    const rows = payload.goals.map(g => [g.category, g.title, g.current, g.t1, g.t2, g.t3, g.status, (g.logs && g.logs[0]) ? g.logs[0].text : '']);
+    const rows = payload.goals.map(g => [g.category, g.title, g.current, g.t1, g.t2, g.t3, g.t4 || '', g.status]);
     sheet.getRange(2, 10, rows.length, 8).setValues(rows);
   }
   return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);
@@ -1108,15 +1455,15 @@ function doPost(e) {
             category: "RUNNING",
             title: "Races",
             current: 0,
-            t1: 10,
-            t2: 15,
-            t3: 20,
+            t1: 10, t2: 15, t3: 20, t4: 0,
             unit: "races",
             prefix: "",
             steps: [1, 2],
             l1: "Race 10 times (5 new)",
             l2: "Race 15 times (7 new)",
             l3: "Race 20 times (10 new)",
+            l4: "",
+            hasL4: false,
             status: "Not Started",
             logs: []
         },
@@ -1125,15 +1472,15 @@ function doPost(e) {
             category: "RUNNING",
             title: "Personal Best",
             current: 0,
-            t1: 1,
-            t2: 2,
-            t3: 3,
+            t1: 1, t2: 2, t3: 3, t4: 0,
             unit: "PB",
             prefix: "",
             steps: [1],
             l1: "Run a personal best in 1 distance",
             l2: "Run personal bests in 2+ distances (or sub-2:12 Mar / sub-28:30 10K)",
             l3: "Break 2:10 Marathon or 28:00 10K",
+            l4: "",
+            hasL4: false,
             status: "Not Started",
             logs: []
         },
@@ -1142,15 +1489,15 @@ function doPost(e) {
             category: "RUNNING",
             title: "Scottish Championship",
             current: 0,
-            t1: 1,
-            t2: 2,
-            t3: 3,
+            t1: 1, t2: 2, t3: 3, t4: 0,
             unit: "medal",
             prefix: "",
             steps: [1],
             l1: "Win a Scottish age-group/district medal or podium",
             l2: "Win a Scottish title",
             l3: "Win multiple Scottish titles / represent Scotland",
+            l4: "",
+            hasL4: false,
             status: "Not Started",
             logs: []
         },
@@ -1159,15 +1506,15 @@ function doPost(e) {
             category: "CONTENT",
             title: "YouTube Subscribers",
             current: 7600,
-            t1: 10000,
-            t2: 20000,
-            t3: 35000,
+            t1: 10000, t2: 20000, t3: 35000, t4: 0,
             unit: "subs",
             prefix: "",
             steps: [100, 250, 500, 1000],
             l1: "10,000 YouTube subscribers",
             l2: "20,000 YouTube subscribers",
             l3: "35,000+ YouTube subscribers",
+            l4: "",
+            hasL4: false,
             status: "In Progress",
             logs: []
         },
@@ -1176,15 +1523,15 @@ function doPost(e) {
             category: "CONTENT",
             title: "Instagram Followers",
             current: 6500,
-            t1: 12000,
-            t2: 20000,
-            t3: 35000,
+            t1: 12000, t2: 20000, t3: 35000, t4: 0,
             unit: "followers",
             prefix: "",
             steps: [100, 250, 500, 1000],
             l1: "12,000 Instagram followers",
             l2: "20,000 Instagram followers",
             l3: "35,000+ Instagram followers",
+            l4: "",
+            hasL4: false,
             status: "In Progress",
             logs: []
         },
@@ -1193,15 +1540,15 @@ function doPost(e) {
             category: "BUSINESS",
             title: "Monthly Coaching Income",
             current: 3000,
-            t1: 4000,
-            t2: 5000,
-            t3: 6500,
+            t1: 4000, t2: 5000, t3: 6500, t4: 0,
             unit: "/mo",
             prefix: "£",
             steps: [150, 199, 500, 1000],
             l1: "Consistent £4,000/month from coaching",
             l2: "Consistent £5,000/month from coaching",
             l3: "Consistent £6,500+/month from coaching & plans",
+            l4: "",
+            hasL4: false,
             status: "In Progress",
             logs: []
         },
@@ -1210,15 +1557,15 @@ function doPost(e) {
             category: "BUSINESS",
             title: "Paid Brand Contracts",
             current: 0,
-            t1: 1,
-            t2: 2,
-            t3: 3,
+            t1: 1, t2: 2, t3: 3, t4: 0,
             unit: "deals",
             prefix: "",
             steps: [1],
             l1: "Get 1 paid brand contract",
             l2: "Get 2+ paid brand contracts (or £2,500+ total)",
             l3: "Get a £5,000+ paid brand retainer/contract",
+            l4: "",
+            hasL4: false,
             status: "Not Started",
             logs: []
         },
@@ -1227,15 +1574,15 @@ function doPost(e) {
             category: "BUSINESS",
             title: "Video Editor",
             current: 0,
-            t1: 1,
-            t2: 2,
-            t3: 3,
+            t1: 1, t2: 2, t3: 3, t4: 0,
             unit: "stage",
             prefix: "",
             steps: [1],
             l1: "Test out getting an editor (1–2 videos)",
             l2: "Hire a part-time editor for regular uploads",
             l3: "Outsource all editing & scale to 2+ videos/week",
+            l4: "",
+            hasL4: false,
             status: "Not Started",
             logs: []
         },
@@ -1244,15 +1591,15 @@ function doPost(e) {
             category: "BUSINESS",
             title: "Meta Ads Funnel",
             current: 0,
-            t1: 200,
-            t2: 500,
-            t3: 1000,
+            t1: 200, t2: 500, t3: 1000, t4: 0,
             unit: "spent",
             prefix: "£",
             steps: [50, 100, 200],
             l1: "Trial Meta ads (spend at least £200)",
             l2: "Scale profitable Meta ads (£500+ spend at positive ROI)",
             l3: "Build a self-funding Meta ad funnel bringing weekly clients",
+            l4: "",
+            hasL4: false,
             status: "Not Started",
             logs: []
         },
@@ -1261,15 +1608,15 @@ function doPost(e) {
             category: "LIFE",
             title: "New Countries",
             current: 0,
-            t1: 1,
-            t2: 2,
-            t3: 3,
+            t1: 1, t2: 2, t3: 3, t4: 0,
             unit: "countries",
             prefix: "",
             steps: [1],
             l1: "Travel to 1 new country",
             l2: "Travel to 2 new countries",
             l3: "Travel to 3+ new countries",
+            l4: "",
+            hasL4: false,
             status: "Not Started",
             logs: []
         },
@@ -1278,15 +1625,15 @@ function doPost(e) {
             category: "LIFE",
             title: "Fun List",
             current: 0,
-            t1: 6,
-            t2: 10,
-            t3: 14,
+            t1: 6, t2: 10, t3: 14, t4: 0,
             unit: "items",
             prefix: "",
             steps: [1, 2],
             l1: "Check 6 things off the Fun List",
             l2: "Check 10 things off the Fun List",
             l3: "Complete the entire Fun List (14/14)",
+            l4: "",
+            hasL4: false,
             status: "In Progress",
             logs: []
         },
@@ -1295,18 +1642,26 @@ function doPost(e) {
             category: "LIFE",
             title: "Scotland Road Trip",
             current: 0,
-            t1: 1,
-            t2: 2,
-            t3: 3,
+            t1: 1, t2: 2, t3: 3, t4: 0,
             unit: "trips",
             prefix: "",
             steps: [1],
             l1: "Take a weekend road trip in Scotland (Skye)",
             l2: "Take a full 4–5 day road trip in Scotland (Skye + Highlands)",
             l3: "Do a full NC500 + Skye road trip",
+            l4: "",
+            hasL4: false,
             status: "Not Started",
             logs: []
         }
+    ];
+
+    const INITIAL_HABITS = [
+        { id: 101, title: "S&C / Mobility Session", icon: "🏋️", targetPerWeek: 2, history: {} },
+        { id: 102, title: "No Caffeine Before Afternoon Nap / Late", icon: "☕", targetPerWeek: 7, history: {} },
+        { id: 103, title: "In Bed by 9:30 PM", icon: "😴", targetPerWeek: 6, history: {} },
+        { id: 104, title: "Post Reel / Short-Form Content", icon: "🎬", targetPerWeek: 4, history: {} },
+        { id: 105, title: "Read or Practice Drums", icon: "🥁", targetPerWeek: 4, history: {} }
     ];
 
     const CAT_META = {
@@ -1316,10 +1671,10 @@ function doPost(e) {
         LIFE: { icon: "🧭", color: "#f59e0b" }
     };
 
-    // Migrate seamlessly from v2 storage if present
-    let stored = JSON.parse(localStorage.getItem("ryan_2027_planner_v3") || localStorage.getItem("ryan_2027_planner_v2") || "null");
-    if (stored && Array.isArray(stored)) {
-        stored = stored.map((g, idx) => {
+    // Load & migrate goals seamlessly
+    let storedGoals = JSON.parse(localStorage.getItem("ryan_2027_planner_v4") || localStorage.getItem("ryan_2027_planner_v3") || localStorage.getItem("ryan_2027_planner_v2") || "null");
+    if (storedGoals && Array.isArray(storedGoals)) {
+        storedGoals = storedGoals.map(g => {
             const def = INITIAL_GOALS.find(d => d.id === g.id) || {};
             return {
                 ...def,
@@ -1327,19 +1682,29 @@ function doPost(e) {
                 t1: g.t1 ?? g.target ?? def.t1 ?? 1,
                 t2: g.t2 ?? def.t2 ?? ((g.t1 || g.target || 1) * 2),
                 t3: g.t3 ?? def.t3 ?? ((g.t1 || g.target || 1) * 3),
+                t4: g.t4 ?? def.t4 ?? 0,
+                l4: g.l4 ?? "",
+                hasL4: Boolean(g.hasL4 || (g.l4 && g.l4.trim()) || g.status === "Level 4 Hit"),
                 logs: Array.isArray(g.logs) ? g.logs : []
             };
         });
     }
 
-    let goals = stored || JSON.parse(JSON.stringify(INITIAL_GOALS));
+    let goals = storedGoals || JSON.parse(JSON.stringify(INITIAL_GOALS));
+    let habits = JSON.parse(localStorage.getItem("ryan_2027_habits_v1") || "null") || JSON.parse(JSON.stringify(INITIAL_HABITS));
     let syncUrl = localStorage.getItem("ryan_2027_sync_url") || "";
+
+    let currentTab = "goals";
     let activeFilter = "ALL";
     let openLadders = {};
     let editingId = null;
     let isAddingNew = false;
     let modalStatus = "Not Started";
     let draftLogs = [];
+    let tier4Enabled = false;
+
+    let editingHabitId = null;
+    let isAddingHabit = false;
 
     function setSyncState(state, text) {
         const dot = document.getElementById("sync-dot");
@@ -1348,8 +1713,9 @@ function doPost(e) {
         if (label && text) label.textContent = text;
     }
 
-    async function saveData(pushCloud = true) {
-        localStorage.setItem("ryan_2027_planner_v3", JSON.stringify(goals));
+    async function saveAll(pushCloud = true) {
+        localStorage.setItem("ryan_2027_planner_v4", JSON.stringify(goals));
+        localStorage.setItem("ryan_2027_habits_v1", JSON.stringify(habits));
         if (syncUrl && pushCloud) {
             setSyncState("syncing", "SYNCING TO GOOGLE SHEETS...");
             try {
@@ -1357,7 +1723,7 @@ function doPost(e) {
                     method: "POST",
                     mode: "no-cors",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ goals, updatedAt: new Date().toISOString() })
+                    body: JSON.stringify({ goals, habits, updatedAt: new Date().toISOString() })
                 });
                 setSyncState("connected", "SYNCED WITH GOOGLE SHEETS");
             } catch (e) {
@@ -1371,57 +1737,102 @@ function doPost(e) {
         setSyncState("syncing", "CHECKING CLOUD...");
         try {
             const res = await fetch(syncUrl);
-            const cloudGoals = await res.json();
-            if (Array.isArray(cloudGoals) && cloudGoals.length > 0) {
-                goals = cloudGoals;
-                localStorage.setItem("ryan_2027_planner_v3", JSON.stringify(goals));
-                render();
-                setSyncState("connected", "SYNCED WITH GOOGLE SHEETS");
-                if (!silent) showToast("☁️ Synced from Google Sheets");
-            } else {
-                setSyncState("connected", "CONNECTED (EMPTY CLOUD)");
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+                goals = data;
+            } else if (data && typeof data === "object") {
+                if (Array.isArray(data.goals) && data.goals.length > 0) goals = data.goals;
+                if (Array.isArray(data.habits) && data.habits.length > 0) habits = data.habits;
             }
+            localStorage.setItem("ryan_2027_planner_v4", JSON.stringify(goals));
+            localStorage.setItem("ryan_2027_habits_v1", JSON.stringify(habits));
+            renderGoals();
+            renderHabits();
+            setSyncState("connected", "SYNCED WITH GOOGLE SHEETS");
+            if (!silent) showToast("☁️ Synced from Google Sheets");
         } catch (e) {
             setSyncState("error", "CLOUD UNREACHABLE");
             if (!silent) showToast("⚠️ Could not reach sync URL");
         }
     }
 
-    // Active Tier Target & Progress Calculation (Auto-rolls L1 -> L2 -> L3)
-    function getTierState(g) {
-        const isL1 = ["Level 1 Hit", "Level 2 Hit", "Level 3 Hit"].includes(g.status);
-        const isL2 = ["Level 2 Hit", "Level 3 Hit"].includes(g.status);
-        const isL3 = g.status === "Level 3 Hit";
+    function switchTab(tab) {
+        currentTab = tab;
+        document.getElementById("view-goals").style.display = tab === "goals" ? "block" : "none";
+        document.getElementById("view-habits").style.display = tab === "habits" ? "block" : "none";
 
-        if (isL3) {
-            return { level: 3, activeTarget: g.t3 || g.t1, pct: 100, isL1, isL2, isL3 };
+        document.getElementById("nav-goals").classList.toggle("active", tab === "goals");
+        document.getElementById("nav-habits").classList.toggle("active", tab === "habits");
+
+        document.getElementById("page-eyebrow").textContent = tab === "goals" ? "LIFE PLANNER" : "DAILY SYSTEM";
+        document.getElementById("page-title").textContent = tab === "goals" ? "2027 Goals" : "Habits";
+        document.getElementById("primary-add-btn").textContent = tab === "goals" ? "+ Goal" : "+ Habit";
+
+        if (tab === "goals") renderGoals();
+        else renderHabits();
+    }
+
+    function handlePrimaryAdd() {
+        if (currentTab === "goals") openAddModal();
+        else openAddHabitModal();
+    }
+
+    function handleReset() {
+        if (currentTab === "goals") {
+            if (confirm("Reset all 2027 goals back to your spreadsheet defaults?")) {
+                goals = JSON.parse(JSON.stringify(INITIAL_GOALS));
+                saveAll();
+                renderGoals();
+            }
+        } else {
+            if (confirm("Reset habits back to starter defaults?")) {
+                habits = JSON.parse(JSON.stringify(INITIAL_HABITS));
+                saveAll();
+                renderHabits();
+            }
+        }
+    }
+
+    // ==================== GOALS LOGIC ====================
+    function getTierState(g) {
+        const hasL4 = Boolean(g.hasL4 || (g.l4 && g.l4.trim()) || g.status === "Level 4 Hit");
+        const isL1 = ["Level 1 Hit", "Level 2 Hit", "Level 3 Hit", "Level 4 Hit"].includes(g.status);
+        const isL2 = ["Level 2 Hit", "Level 3 Hit", "Level 4 Hit"].includes(g.status);
+        const isL3 = ["Level 3 Hit", "Level 4 Hit"].includes(g.status);
+        const isL4 = g.status === "Level 4 Hit";
+
+        if (isL4) {
+            return { level: 4, activeTarget: g.t4 || g.t3 || g.t1, pct: 100, isL1, isL2, isL3, isL4, hasL4, allComplete: true };
+        }
+        if (isL3 && hasL4) {
+            const denom = g.t4 || g.t3 || 1;
+            const pct = Math.min(100, Math.max(0, Math.round((g.current / denom) * 100)));
+            return { level: 4, activeTarget: denom, pct, isL1, isL2, isL3, isL4, hasL4, allComplete: false };
+        }
+        if (isL3 && !hasL4) {
+            return { level: 3, activeTarget: g.t3 || g.t1, pct: 100, isL1, isL2, isL3, isL4, hasL4, allComplete: true };
         }
         if (isL2) {
             const denom = g.t3 || g.t2 || g.t1 || 1;
             const pct = Math.min(100, Math.max(0, Math.round((g.current / denom) * 100)));
-            return { level: 3, activeTarget: denom, pct, isL1, isL2, isL3 };
+            return { level: 3, activeTarget: denom, pct, isL1, isL2, isL3, isL4, hasL4, allComplete: false };
         }
         if (isL1) {
             const denom = g.t2 || g.t1 || 1;
             const pct = Math.min(100, Math.max(0, Math.round((g.current / denom) * 100)));
-            return { level: 2, activeTarget: denom, pct, isL1, isL2, isL3 };
+            return { level: 2, activeTarget: denom, pct, isL1, isL2, isL3, isL4, hasL4, allComplete: false };
         }
         const denom = g.t1 || 1;
         const pct = Math.min(100, Math.max(0, Math.round((g.current / denom) * 100)));
-        return { level: 1, activeTarget: denom, pct, isL1, isL2, isL3 };
+        return { level: 1, activeTarget: denom, pct, isL1, isL2, isL3, isL4, hasL4, allComplete: false };
     }
 
-    // 2027 Year Pace Calculation
     function get2027Pace() {
         const now = new Date();
         const start = new Date(2027, 0, 1);
         const end = new Date(2028, 0, 1);
-        if (now < start) {
-            return { week: 0, elapsedPct: 0, label: "Pre-2027 Kickoff (Starts Jan 1)" };
-        }
-        if (now >= end) {
-            return { week: 52, elapsedPct: 100, label: "2027 Complete (100% elapsed)" };
-        }
+        if (now < start) return { week: 0, elapsedPct: 0, label: "Pre-2027 Kickoff (Starts Jan 1)" };
+        if (now >= end) return { week: 52, elapsedPct: 100, label: "2027 Complete (100% elapsed)" };
         const elapsedMs = now - start;
         const totalMs = end - start;
         const elapsedPct = Math.round((elapsedMs / totalMs) * 100);
@@ -1430,9 +1841,7 @@ function doPost(e) {
     }
 
     function shortNum(n) {
-        if (n >= 1000) {
-            return (n % 1000 === 0 ? (n / 1000).toFixed(0) : (n / 1000).toFixed(1)) + "K";
-        }
+        if (n >= 1000) return (n % 1000 === 0 ? (n / 1000).toFixed(0) : (n / 1000).toFixed(1)) + "K";
         return n.toString();
     }
 
@@ -1443,9 +1852,17 @@ function doPost(e) {
         return `<strong>${Number(g.current).toLocaleString()} ${g.unit}</strong> / ${Number(activeTarget).toLocaleString()} ${g.unit}`;
     }
 
-    function render() {
+    function renderGoals() {
+        if (!goals.length) {
+            document.getElementById("hero-pct").textContent = "0%";
+            document.getElementById("hero-fill").style.width = "0%";
+            document.getElementById("hero-hit").innerHTML = "<span>0</span>/0";
+            document.getElementById("goals-container").innerHTML = `<div class="section" style="text-align:center; color:var(--muted); padding-top:24px;">No goals yet. Tap <strong>+ Goal</strong> to add one.</div>`;
+            return;
+        }
+
         const avg = Math.round(goals.reduce((s, g) => s + getTierState(g).pct, 0) / goals.length);
-        const hitCount = goals.filter(g => ["Level 1 Hit", "Level 2 Hit", "Level 3 Hit"].includes(g.status)).length;
+        const hitCount = goals.filter(g => getTierState(g).isL1).length;
         const pace = get2027Pace();
 
         document.getElementById("hero-pct").textContent = `${avg}%`;
@@ -1502,40 +1919,57 @@ function doPost(e) {
                 let activeBadge = "L1";
                 let activeText = g.l1;
                 let activeTag = "ACTIVE TARGET • LEVEL 1";
+                let activeBoxClass = "active-box";
 
-                if (st.isL3) {
-                    activeBadge = "L3 ✓";
-                    activeText = g.l3;
+                if (st.allComplete) {
+                    activeBadge = st.hasL4 ? "L4 ✓" : "L3 ✓";
+                    activeText = st.hasL4 ? (g.l4 || g.l3) : g.l3;
                     activeTag = "ALL TIERS COMPLETE";
-                } else if (st.isL2) {
+                    activeBoxClass += " all-done";
+                } else if (st.level === 4) {
+                    activeBadge = "L4";
+                    activeText = g.l4 || "Stretch Goal";
+                    activeTag = "STRETCH TARGET • LEVEL 4";
+                    activeBoxClass += " l4-active";
+                } else if (st.level === 3) {
                     activeBadge = "L3";
                     activeText = g.l3;
                     activeTag = "ACTIVE TARGET • LEVEL 3";
-                } else if (st.isL1) {
+                } else if (st.level === 2) {
                     activeBadge = "L2";
                     activeText = g.l2;
                     activeTag = "ACTIVE TARGET • LEVEL 2";
                 }
 
                 let pillClass = "status-pill";
-                if (st.isL1) pillClass += " hit";
+                if (st.isL4) pillClass += " l4-hit";
+                else if (st.isL1) pillClass += " hit";
                 else if (g.status === "In Progress") pillClass += " in-prog";
 
-                // Goal-level pace tag for multi-step goals during 2027
+                let fillClass = "goal-fill";
+                if (st.isL4) fillClass += " l4";
+                else if (st.pct === 100) fillClass += " done";
+
                 let goalPaceHtml = "";
-                if (pace.elapsedPct > 0 && st.activeTarget > 1 && !st.isL3) {
+                if (pace.elapsedPct > 0 && st.activeTarget > 1 && !st.allComplete) {
                     const diff = st.pct - pace.elapsedPct;
-                    if (diff >= 0) {
-                        goalPaceHtml = `<span class="goal-pace-tag pace-ahead">+${diff}%</span>`;
-                    } else {
-                        goalPaceHtml = `<span class="goal-pace-tag pace-behind">${diff}%</span>`;
-                    }
+                    goalPaceHtml = diff >= 0
+                        ? `<span class="goal-pace-tag pace-ahead">+${diff}%</span>`
+                        : `<span class="goal-pace-tag pace-behind">${diff}%</span>`;
                 }
 
                 const latestLogHtml = (g.logs && g.logs.length > 0)
                     ? `<div class="log-preview" onclick="openEditModal(${g.id})">
                          <span class="log-txt">📝 <strong>${g.logs[0].date}:</strong> ${g.logs[0].text}</span>
                          <span style="color:var(--dim); flex-shrink:0;">${g.logs.length}</span>
+                       </div>`
+                    : "";
+
+                const ladderMaxLabel = st.hasL4 ? "See Level 1 → 4 ladder" : "See Level 1 → 3 ladder";
+                const tier4LadderItem = st.hasL4
+                    ? `<div class="ladder-item ${st.isL4 ? "done" : (st.isL3 ? "current-l4" : "")}">
+                           <div class="ladder-item-head">Level 4 (Stretch) ${st.isL4 ? "• Hit ✓" : (st.isL3 ? "• Active" : "")}</div>
+                           <div>${g.l4 || "Stretch Milestone"}</div>
                        </div>`
                     : "";
 
@@ -1555,9 +1989,9 @@ function doPost(e) {
                         <div class="pct ${st.pct === 100 ? "done" : ""}">${st.pct}%</div>
                     </div>
                     <div class="goal-track">
-                        <div class="goal-fill ${st.pct === 100 ? "done" : ""}" style="width:${st.pct}%"></div>
+                        <div class="${fillClass}" style="width:${st.pct}%"></div>
                     </div>
-                    <div class="active-box ${st.isL3 ? "all-done" : ""}" onclick="openEditModal(${g.id})">
+                    <div class="${activeBoxClass}" onclick="openEditModal(${g.id})">
                         <div class="lvl-badge">${activeBadge}</div>
                         <div class="active-info">
                             <div class="active-tag">${activeTag}</div>
@@ -1567,7 +2001,7 @@ function doPost(e) {
                     ${latestLogHtml}
                     <div class="card-footer">
                         <div class="ladder-toggle" onclick="toggleLadder(${g.id})">
-                            See Level 1 → 3 ladder ${openLadders[g.id] ? "▴" : "▾"}
+                            ${ladderMaxLabel} ${openLadders[g.id] ? "▴" : "▾"}
                         </div>
                         <div class="tap-update" onclick="openEditModal(${g.id})">Tap to update →</div>
                     </div>
@@ -1584,6 +2018,7 @@ function doPost(e) {
                             <div class="ladder-item-head">Level 3 ${st.isL3 ? "• Hit ✓" : (st.isL2 ? "• Active" : "")}</div>
                             <div>${g.l3}</div>
                         </div>
+                        ${tier4LadderItem}
                     </div>
                 `;
 
@@ -1596,7 +2031,7 @@ function doPost(e) {
 
     function toggleLadder(id) {
         openLadders[id] = !openLadders[id];
-        render();
+        renderGoals();
     }
 
     document.querySelectorAll(".pill").forEach(p => {
@@ -1604,13 +2039,16 @@ function doPost(e) {
             document.querySelectorAll(".pill").forEach(el => el.classList.remove("active"));
             p.classList.add("active");
             activeFilter = p.dataset.cat;
-            render();
+            renderGoals();
         });
     });
 
     document.querySelectorAll(".s-btn").forEach(b => {
         b.addEventListener("click", () => {
             modalStatus = b.dataset.status;
+            if (modalStatus === "Level 4 Hit" && !tier4Enabled) {
+                toggleTier4Editor(true);
+            }
             syncStatusBtns();
         });
     });
@@ -1619,6 +2057,12 @@ function doPost(e) {
         document.querySelectorAll(".s-btn").forEach(b => {
             b.classList.toggle("active", b.dataset.status === modalStatus);
         });
+    }
+
+    function toggleTier4Editor(forceState) {
+        tier4Enabled = typeof forceState === "boolean" ? forceState : !tier4Enabled;
+        document.getElementById("tier4-fields").style.display = tier4Enabled ? "block" : "none";
+        document.getElementById("t4-toggle-state").textContent = tier4Enabled ? "ON ✓" : "OFF";
     }
 
     function renderLogList() {
@@ -1668,10 +2112,14 @@ function doPost(e) {
         document.getElementById("m-t1").value = g.t1;
         document.getElementById("m-t2").value = g.t2;
         document.getElementById("m-t3").value = g.t3;
+        document.getElementById("m-t4").value = g.t4 || "";
         document.getElementById("m-l1").value = g.l1;
         document.getElementById("m-l2").value = g.l2;
         document.getElementById("m-l3").value = g.l3;
+        document.getElementById("m-l4").value = g.l4 || "";
         document.getElementById("m-log-input").value = "";
+
+        toggleTier4Editor(Boolean(g.hasL4 || (g.l4 && g.l4.trim()) || g.status === "Level 4 Hit"));
 
         const qBox = document.getElementById("m-quick");
         qBox.innerHTML = "";
@@ -1687,11 +2135,13 @@ function doPost(e) {
                 const t1 = Number(document.getElementById("m-t1").value || 1);
                 const t2 = Number(document.getElementById("m-t2").value || t1 * 2);
                 const t3 = Number(document.getElementById("m-t3").value || t1 * 3);
+                const t4 = Number(document.getElementById("m-t4").value || 0);
 
                 if (newVal > 0 && modalStatus === "Not Started") modalStatus = "In Progress";
-                if (newVal >= t3) modalStatus = "Level 3 Hit";
-                else if (newVal >= t2 && modalStatus !== "Level 3 Hit") modalStatus = "Level 2 Hit";
-                else if (newVal >= t1 && (modalStatus === "Not Started" || modalStatus === "In Progress")) modalStatus = "Level 1 Hit";
+                if (tier4Enabled && t4 > 0 && newVal >= t4) modalStatus = "Level 4 Hit";
+                else if (newVal >= t3 && modalStatus !== "Level 4 Hit") modalStatus = "Level 3 Hit";
+                else if (newVal >= t2 && !["Level 3 Hit", "Level 4 Hit"].includes(modalStatus)) modalStatus = "Level 2 Hit";
+                else if (newVal >= t1 && ["Not Started", "In Progress"].includes(modalStatus)) modalStatus = "Level 1 Hit";
                 syncStatusBtns();
             };
             qBox.appendChild(btn);
@@ -1711,18 +2161,24 @@ function doPost(e) {
         document.getElementById("new-goal-fields").style.display = "block";
         document.getElementById("m-manage-btns").style.display = "none";
         document.getElementById("m-title").textContent = "Add 2027 Goal";
-        document.getElementById("m-cat").textContent = "NEW TARGET";
+        document.getElementById("m-cat").textContent = "3-TIER OR 4-TIER GOAL";
         document.getElementById("m-new-name").value = "";
+        document.getElementById("m-new-unit").value = "done";
+        document.getElementById("m-new-prefix").value = "";
+        document.getElementById("m-new-step").value = 1;
         document.getElementById("m-curr").value = 0;
         document.getElementById("m-t1").value = 1;
         document.getElementById("m-t2").value = 2;
         document.getElementById("m-t3").value = 3;
+        document.getElementById("m-t4").value = "";
         document.getElementById("m-l1").value = "";
         document.getElementById("m-l2").value = "";
         document.getElementById("m-l3").value = "";
+        document.getElementById("m-l4").value = "";
         document.getElementById("m-quick").innerHTML = "";
         document.getElementById("m-log-input").value = "";
 
+        toggleTier4Editor(false);
         renderLogList();
         syncStatusBtns();
         document.getElementById("modal").classList.add("open");
@@ -1733,7 +2189,6 @@ function doPost(e) {
         const idx = goals.findIndex(x => x.id === editingId);
         if (idx < 0) return;
         const cat = goals[idx].category;
-        // Find adjacent goal in same category
         let swapIdx = idx + dir;
         while (swapIdx >= 0 && swapIdx < goals.length && goals[swapIdx].category !== cat) {
             swapIdx += dir;
@@ -1742,8 +2197,8 @@ function doPost(e) {
             const temp = goals[idx];
             goals[idx] = goals[swapIdx];
             goals[swapIdx] = temp;
-            saveData();
-            render();
+            saveAll();
+            renderGoals();
             showToast(dir < 0 ? "↑ Moved up" : "↓ Moved down");
         }
     }
@@ -1752,8 +2207,8 @@ function doPost(e) {
         if (!editingId) return;
         if (!confirm("Delete this goal?")) return;
         goals = goals.filter(x => x.id !== editingId);
-        saveData();
-        render();
+        saveAll();
+        renderGoals();
         document.getElementById("modal").classList.remove("open");
     }
 
@@ -1763,7 +2218,6 @@ function doPost(e) {
     }
 
     function saveGoal() {
-        // Flush any un-added note text automatically
         if (document.getElementById("m-log-input").value.trim()) {
             addLogEntry();
         }
@@ -1772,28 +2226,44 @@ function doPost(e) {
         const t1 = Number(document.getElementById("m-t1").value || 1);
         const t2 = Number(document.getElementById("m-t2").value || t1 * 2);
         const t3 = Number(document.getElementById("m-t3").value || t1 * 3);
+        const t4 = Number(document.getElementById("m-t4").value || 0);
         const l1 = document.getElementById("m-l1").value.trim();
         const l2 = document.getElementById("m-l2").value.trim();
         const l3 = document.getElementById("m-l3").value.trim();
+        const l4 = document.getElementById("m-l4").value.trim();
+        const hasL4 = Boolean(tier4Enabled || l4 || t4 > 0 || modalStatus === "Level 4 Hit");
 
-        const levelRank = { "Not Started": 0, "In Progress": 1, "Level 1 Hit": 2, "Level 2 Hit": 3, "Level 3 Hit": 4 };
+        const levelRank = { "Not Started": 0, "In Progress": 1, "Level 1 Hit": 2, "Level 2 Hit": 3, "Level 3 Hit": 4, "Level 4 Hit": 5 };
         let celebrated = false;
 
         if (isAddingNew) {
             const name = document.getElementById("m-new-name").value.trim() || "New Goal";
             const cat = document.getElementById("m-new-cat").value;
+            const unit = document.getElementById("m-new-unit").value.trim() || "done";
+            const prefix = document.getElementById("m-new-prefix").value.trim();
+            const stepVal = Number(document.getElementById("m-new-step").value || 1);
+
+            if (curr > 0 && modalStatus === "Not Started") modalStatus = "In Progress";
+            if (hasL4 && t4 > 0 && curr >= t4) modalStatus = "Level 4 Hit";
+            else if (curr >= t3 && levelRank[modalStatus] < 4) modalStatus = "Level 3 Hit";
+            else if (curr >= t2 && levelRank[modalStatus] < 3) modalStatus = "Level 2 Hit";
+            else if (curr >= t1 && levelRank[modalStatus] < 2) modalStatus = "Level 1 Hit";
+
             goals.push({
                 id: Date.now(),
                 category: cat,
                 title: name,
                 current: curr,
                 t1, t2, t3,
-                unit: "done",
-                prefix: "",
-                steps: [1],
+                t4: hasL4 ? (t4 || t3 + 1) : 0,
+                unit,
+                prefix,
+                steps: [stepVal > 0 ? stepVal : 1],
                 l1: l1 || "Level 1 Target",
                 l2: l2 || "Level 2 Target",
                 l3: l3 || "Level 3 Target",
+                l4: hasL4 ? (l4 || "Level 4 Stretch Target") : "",
+                hasL4,
                 status: modalStatus,
                 logs: draftLogs
             });
@@ -1807,9 +2277,12 @@ function doPost(e) {
             g.t1 = t1;
             g.t2 = t2;
             g.t3 = t3;
+            g.t4 = hasL4 ? (t4 || g.t4 || t3 + 1) : 0;
+            g.hasL4 = hasL4;
 
             if (g.current > 0 && modalStatus === "Not Started") modalStatus = "In Progress";
-            if (g.current >= t3) modalStatus = "Level 3 Hit";
+            if (hasL4 && g.t4 > 0 && g.current >= g.t4) modalStatus = "Level 4 Hit";
+            else if (g.current >= t3 && levelRank[modalStatus] < 4) modalStatus = "Level 3 Hit";
             else if (g.current >= t2 && levelRank[modalStatus] < 3) modalStatus = "Level 2 Hit";
             else if (g.current >= t1 && levelRank[modalStatus] < 2) modalStatus = "Level 1 Hit";
 
@@ -1821,10 +2294,11 @@ function doPost(e) {
             if (l1) g.l1 = l1;
             if (l2) g.l2 = l2;
             if (l3) g.l3 = l3;
+            g.l4 = hasL4 ? (l4 || g.l4 || "Level 4 Stretch Target") : "";
         }
 
-        saveData();
-        render();
+        saveAll();
+        renderGoals();
         document.getElementById("modal").classList.remove("open");
 
         if (celebrated) {
@@ -1833,15 +2307,214 @@ function doPost(e) {
         }
     }
 
-    function resetGoals() {
-        if (confirm("Reset all 2027 goals back to your spreadsheet defaults?")) {
-            goals = JSON.parse(JSON.stringify(INITIAL_GOALS));
-            saveData();
-            render();
+    // ==================== HABITS LOGIC ====================
+    function getDateKey(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function getLast7Days() {
+        const days = [];
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const now = new Date();
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+            days.push({
+                key: getDateKey(d),
+                label: i === 0 ? "Today" : dayNames[d.getDay()],
+                isToday: i === 0
+            });
+        }
+        return days;
+    }
+
+    function getHabitStreak(h) {
+        let streak = 0;
+        const now = new Date();
+        // Start from today if checked, otherwise yesterday
+        let offset = h.history[getDateKey(now)] ? 0 : 1;
+        while (offset < 365) {
+            const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+            if (h.history[getDateKey(d)]) {
+                streak++;
+                offset++;
+            } else {
+                break;
+            }
+        }
+        return streak;
+    }
+
+    function toggleHabitDay(habitId, dateKey) {
+        const h = habits.find(x => x.id === habitId);
+        if (!h) return;
+        if (!h.history) h.history = {};
+        h.history[dateKey] = !h.history[dateKey];
+        saveAll();
+        renderHabits();
+    }
+
+    function renderHabits() {
+        const container = document.getElementById("habits-container");
+        if (!habits.length) {
+            document.getElementById("habit-today-pct").textContent = "0%";
+            document.getElementById("habit-today-fill").style.width = "0%";
+            document.getElementById("habit-today-count").innerHTML = "<span>0</span>/0";
+            container.innerHTML = `<div style="text-align:center; color:var(--muted); padding-top:24px;">No habits yet. Tap <strong>+ Habit</strong> to add one.</div>`;
+            return;
+        }
+
+        const days = getLast7Days();
+        const todayKey = days[days.length - 1].key;
+
+        const doneToday = habits.filter(h => h.history && h.history[todayKey]).length;
+        const todayPct = Math.round((doneToday / habits.length) * 100);
+
+        document.getElementById("habit-today-pct").textContent = `${todayPct}%`;
+        document.getElementById("habit-today-fill").style.width = `${todayPct}%`;
+        document.getElementById("habit-today-count").innerHTML = `<span>${doneToday}</span>/${habits.length}`;
+
+        // 7-day rolling consistency vs weekly targets
+        let totalHits = 0;
+        let totalTargets = 0;
+        let bestStreak = 0;
+        habits.forEach(h => {
+            const weekCount = days.filter(d => h.history && h.history[d.key]).length;
+            totalHits += Math.min(weekCount, h.targetPerWeek || 7);
+            totalTargets += (h.targetPerWeek || 7);
+            const s = getHabitStreak(h);
+            if (s > bestStreak) bestStreak = s;
+        });
+
+        const weekScore = totalTargets > 0 ? Math.round((totalHits / totalTargets) * 100) : 0;
+        document.getElementById("habit-week-summary").textContent = `7-Day Target Score: ${weekScore}%`;
+        document.getElementById("habit-best-streak").textContent = `Best Streak: ${bestStreak}d`;
+
+        container.innerHTML = "";
+        habits.forEach(h => {
+            const isTodayDone = Boolean(h.history && h.history[todayKey]);
+            const streak = getHabitStreak(h);
+            const weekCount = days.filter(d => h.history && h.history[d.key]).length;
+
+            const card = document.createElement("div");
+            card.className = "habit-card";
+
+            const dayBoxesHtml = days.map(d => {
+                const checked = Boolean(h.history && h.history[d.key]);
+                return `
+                    <div class="day-box ${d.isToday ? "today" : ""} ${checked ? "checked" : ""}" onclick="toggleHabitDay(${h.id}, '${d.key}')">
+                        <div class="day-name">${d.label}</div>
+                        <div class="day-circle">${checked ? "✓" : ""}</div>
+                    </div>
+                `;
+            }).join("");
+
+            card.innerHTML = `
+                <div class="habit-top">
+                    <div class="habit-info" onclick="openEditHabitModal(${h.id})">
+                        <div class="habit-title">
+                            <span>${h.icon || "🔥"}</span>
+                            <span>${h.title}</span>
+                        </div>
+                        <div class="habit-meta">
+                            <span>${weekCount}/${h.targetPerWeek || 7} this week</span>
+                            <span class="streak-badge">🔥 ${streak}d streak</span>
+                        </div>
+                    </div>
+                    <button type="button" class="today-check-btn ${isTodayDone ? "done" : ""}" onclick="toggleHabitDay(${h.id}, '${todayKey}')">
+                        ${isTodayDone ? "Done ✓" : "Check In"}
+                    </button>
+                </div>
+                <div class="week-grid">
+                    ${dayBoxesHtml}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function openAddHabitModal() {
+        isAddingHabit = true;
+        editingHabitId = null;
+        document.getElementById("hm-title").textContent = "Add Habit";
+        document.getElementById("hm-manage-btns").style.display = "none";
+        document.getElementById("hm-name").value = "";
+        document.getElementById("hm-icon").value = "🔥";
+        document.getElementById("hm-target").value = "7";
+        document.getElementById("habit-modal").classList.add("open");
+    }
+
+    function openEditHabitModal(id) {
+        const h = habits.find(x => x.id === id);
+        if (!h) return;
+        isAddingHabit = false;
+        editingHabitId = id;
+        document.getElementById("hm-title").textContent = "Edit Habit";
+        document.getElementById("hm-manage-btns").style.display = "flex";
+        document.getElementById("hm-name").value = h.title;
+        document.getElementById("hm-icon").value = h.icon || "🔥";
+        document.getElementById("hm-target").value = String(h.targetPerWeek || 7);
+        document.getElementById("habit-modal").classList.add("open");
+    }
+
+    function closeHabitModal(e) {
+        if (e && e.target !== document.getElementById("habit-modal")) return;
+        document.getElementById("habit-modal").classList.remove("open");
+    }
+
+    function saveHabit() {
+        const name = document.getElementById("hm-name").value.trim() || "New Habit";
+        const icon = document.getElementById("hm-icon").value.trim() || "🔥";
+        const targetPerWeek = Number(document.getElementById("hm-target").value || 7);
+
+        if (isAddingHabit) {
+            habits.push({
+                id: Date.now(),
+                title: name,
+                icon,
+                targetPerWeek,
+                history: {}
+            });
+        } else {
+            const h = habits.find(x => x.id === editingHabitId);
+            if (h) {
+                h.title = name;
+                h.icon = icon;
+                h.targetPerWeek = targetPerWeek;
+            }
+        }
+
+        saveAll();
+        renderHabits();
+        document.getElementById("habit-modal").classList.remove("open");
+    }
+
+    function moveHabit(dir) {
+        if (!editingHabitId) return;
+        const idx = habits.findIndex(x => x.id === editingHabitId);
+        const swapIdx = idx + dir;
+        if (idx >= 0 && swapIdx >= 0 && swapIdx < habits.length) {
+            const tmp = habits[idx];
+            habits[idx] = habits[swapIdx];
+            habits[swapIdx] = tmp;
+            saveAll();
+            renderHabits();
+            showToast(dir < 0 ? "↑ Moved up" : "↓ Moved down");
         }
     }
 
-    // Cloud Sync Modal Functions
+    function deleteHabit() {
+        if (!editingHabitId) return;
+        if (!confirm("Delete this habit?")) return;
+        habits = habits.filter(x => x.id !== editingHabitId);
+        saveAll();
+        renderHabits();
+        document.getElementById("habit-modal").classList.remove("open");
+    }
+
+    // ==================== CLOUD SYNC & TOAST ====================
     function openSyncModal() {
         document.getElementById("sync-url-inp").value = syncUrl;
         setSyncState(syncUrl ? "connected" : "", syncUrl ? "CONNECTED TO GOOGLE SHEETS" : "LOCAL DEVICE ONLY");
@@ -1857,7 +2530,7 @@ function doPost(e) {
         syncUrl = document.getElementById("sync-url-inp").value.trim();
         localStorage.setItem("ryan_2027_sync_url", syncUrl);
         if (syncUrl) {
-            saveData(true);
+            saveAll(true);
             showToast("☁️ Sync URL saved");
         } else {
             setSyncState("", "LOCAL DEVICE ONLY");
@@ -1882,7 +2555,7 @@ function doPost(e) {
         const ctx = canvas.getContext("2d");
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const colors = ["#fbbf24", "#f59e0b", "#10b981", "#fef3c7", "#34d399"];
+        const colors = ["#fbbf24", "#f59e0b", "#10b981", "#fef3c7", "#c084fc"];
         const pieces = Array.from({ length: 75 }, () => ({
             x: Math.random() * canvas.width,
             y: -20 - Math.random() * 120,
@@ -1920,7 +2593,7 @@ function doPost(e) {
         setSyncState("connected", "CONNECTED");
         pullFromCloud(true);
     }
-    render();
+    renderGoals();
 </script>
 </body>
 </html>
